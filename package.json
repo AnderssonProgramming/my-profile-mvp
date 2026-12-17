@@ -12,6 +12,7 @@
     "analyze:court": "node --env-file=.env scripts/analyze-court.mjs",
     "typecheck:e2e": "tsc -p tsconfig.e2e.json",
     "test": "playwright test",
+    "test:unit": "node --experimental-strip-types --no-warnings --test tests/arc.test.ts",
     "test:report": "playwright show-report",
     "lighthouse": "lhci autorun"
   },

@@ -11,7 +11,8 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
-    "noUnusedLocals": true
+    "noUnusedLocals": true,
+    "allowImportingTsExtensions": true
   },
-  "include": ["e2e", "playwright.config.ts"]
+  "include": ["e2e", "tests", "playwright.config.ts"]
 }

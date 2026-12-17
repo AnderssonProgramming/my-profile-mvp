@@ -10,6 +10,7 @@ import Hyrox from './components/Hyrox'
 import Stats from './components/Stats'
 import VisionLab from './components/VisionLab'
 import CourtVision from './components/CourtVision'
+import ShotLab from './components/ShotLab'
 import { Timeline, Projects } from './components/Career'
 import CourtSection from './components/CourtSection'
 import Contact from './components/Contact'
@@ -62,6 +63,7 @@ export default function App() {
           <Stats />
           <VisionLab />
           <CourtVision />
+          <ShotLab />
           <Timeline />
           <Projects />
           <CourtSection />
