@@ -28,7 +28,7 @@ export default function Nav() {
   }
   return (
     <header className={`nav ${open ? 'is-open' : ''}`}>
-      <button className="nav-logo" onClick={() => go('#top')} data-cursor="TOP">
+      <button className="nav-logo site-logo" onClick={() => go('#top')} data-cursor="TOP">
         <span className="nav-logo-ball" />
         AS<span className="accent">.</span>
         <span className="sr-only"> Back to top</span>

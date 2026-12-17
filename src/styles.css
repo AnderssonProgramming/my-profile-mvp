@@ -1,4 +1,5 @@
 @import './brand-tokens.css';
+@import './site-transitions.css';
 
 /* Semantic names for this site, mapped to the shared brand tokens (see brand-tokens.css) */
 :root {

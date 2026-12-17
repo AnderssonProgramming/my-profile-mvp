@@ -46,7 +46,7 @@ test('contact links point at the shared profile', async ({ page }) => {
   await contact.scrollIntoViewIfNeeded()
   await expect(contact.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', facts.links.github)
   await expect(contact.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', facts.links.linkedin)
-  await expect(contact.getByRole('link', { name: /Portfolio/ })).toHaveAttribute('href', facts.links.portfolio)
+  await expect(contact.getByRole('link', { name: /Portfolio/ })).toHaveAttribute('href', new URL(facts.links.portfolio).pathname)
   await expect(contact.getByRole('link', { name: /Download CV/ })).toHaveAttribute('href', facts.links.atsCv)
   await expect(contact.getByRole('button', { name: profile.email })).toBeVisible()
 })
@@ -75,5 +75,5 @@ test('plays open the portfolio case study when one exists', async ({ page }) => 
     else expect(href).toMatch(/^https:\/\/github\.com\//)
   }
   // all six current plays have case studies
-  expect(hrefs.every((h) => h?.startsWith(`${facts.links.portfolio}projects/`))).toBe(true)
+  expect(hrefs.every((h) => h?.startsWith(`${new URL(facts.links.portfolio).pathname}projects/`))).toBe(true)
 })

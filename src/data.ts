@@ -28,6 +28,13 @@ function span(entries: Fact[]) {
   return start.slice(0, 4) === end.slice(0, 4) ? `${mon(start)} — ${month(end)}` : `${month(start)} — ${month(end)}`
 }
 
+/**
+ * Both sites are served from one origin (anderssonprogramming.github.io), so links to the
+ * portfolio are root-relative: they stay on whichever host serves both, and same-origin
+ * navigation is what lets the cross-site view transition run.
+ */
+const PORTFOLIO_PATH = new URL(facts.links.portfolio).pathname
+
 export const profile = {
   first: facts.person.firstName.toUpperCase(),
   last: facts.person.lastName.toUpperCase(),
@@ -37,7 +44,7 @@ export const profile = {
   email: facts.person.email,
   github: facts.links.github,
   linkedin: facts.links.linkedin,
-  portfolio: facts.links.portfolio,
+  portfolio: PORTFOLIO_PATH,
   cv: facts.links.atsCv,
   values: ['Discipline', 'Dedication', 'Teamwork'],
   traits: ['Leadership', 'Passion', 'Communication'],
@@ -182,11 +189,11 @@ const shortTitle = (p: ProjectFact) => p.title.split(' | ')[0]
 const repoUrl = (p: ProjectFact) => (p.links.find((l) => l.name === 'Repository') ?? p.links[0]).url
 /** The portfolio's case-study page when there is one, else the repository */
 const playUrl = (p: ProjectFact) =>
-  'caseStudy' in p && p.caseStudy ? new URL(`projects/${p.id}/`, facts.links.portfolio).href : repoUrl(p)
+  'caseStudy' in p && p.caseStudy ? `${PORTFOLIO_PATH}projects/${p.id}/` : repoUrl(p)
 
 export const projects = plays.map((play) => {
   const p = byId(facts.projects, play.id)
-  return { title: shortTitle(p), kicker: play.kicker, body: play.body, tags: p.tags.slice(0, 4), url: playUrl(p), play: play.play }
+  return { id: p.id, caseStudy: 'caseStudy' in p && !!p.caseStudy, title: shortTitle(p), kicker: play.kicker, body: play.body, tags: p.tags.slice(0, 4), url: playUrl(p), play: play.play }
 })
 
 export const stack = [

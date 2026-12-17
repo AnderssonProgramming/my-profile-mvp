@@ -1,11 +1,12 @@
+import { arrivedFromSameOrigin } from '../site-transitions'
 import { useEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../lib/motion'
 
 const SEEN_KEY = 'warmed-up'
 
-/** The countdown plays once per session; reduced-motion visitors never see it. */
+/** The countdown plays once per session; reduced-motion visitors and arrivals from the portfolio never see it. */
 const shouldSkip = () => {
-  if (prefersReducedMotion()) return true
+  if (prefersReducedMotion() || arrivedFromSameOrigin()) return true
   try {
     return sessionStorage.getItem(SEEN_KEY) === '1'
   } catch {
