@@ -137,7 +137,7 @@ export const experience = timeline.map((t) => {
   return { when: span(entries), title: t.title ?? first.title, org: t.org ?? first.org, body: t.body, badge }
 })
 
-/** Projects as basketball plays. Title, tags and link come from profile.json. */
+/** Projects as basketball plays. Title, tags and link (case study, else repo) come from profile.json. */
 const plays: { id: string; kicker: string; body: string; play: string }[] = [
   {
     id: 'eci-centauri',
@@ -180,10 +180,13 @@ const plays: { id: string; kicker: string; body: string; play: string }[] = [
 /** 'Compass | Agentic Onboarding Assistant' → 'Compass' */
 const shortTitle = (p: ProjectFact) => p.title.split(' | ')[0]
 const repoUrl = (p: ProjectFact) => (p.links.find((l) => l.name === 'Repository') ?? p.links[0]).url
+/** The portfolio's case-study page when there is one, else the repository */
+const playUrl = (p: ProjectFact) =>
+  'caseStudy' in p && p.caseStudy ? new URL(`projects/${p.id}/`, facts.links.portfolio).href : repoUrl(p)
 
 export const projects = plays.map((play) => {
   const p = byId(facts.projects, play.id)
-  return { title: shortTitle(p), kicker: play.kicker, body: play.body, tags: p.tags.slice(0, 4), url: repoUrl(p), play: play.play }
+  return { title: shortTitle(p), kicker: play.kicker, body: play.body, tags: p.tags.slice(0, 4), url: playUrl(p), play: play.play }
 })
 
 export const stack = [

@@ -64,3 +64,16 @@ test('new-tab links are safe and images load', async ({ page }) => {
   )
   expect(broken).toEqual([])
 })
+
+test('plays open the portfolio case study when one exists', async ({ page }) => {
+  const withCaseStudy = facts.projects.filter((p) => 'caseStudy' in p && p.caseStudy).map((p) => p.id)
+  expect(withCaseStudy.length).toBeGreaterThan(0)
+  const hrefs = await page.locator('#projects a.play').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+  for (const href of hrefs) {
+    const id = href?.match(/\/projects\/([^/]+)\/$/)?.[1]
+    if (id) expect(withCaseStudy).toContain(id)
+    else expect(href).toMatch(/^https:\/\/github\.com\//)
+  }
+  // all six current plays have case studies
+  expect(hrefs.every((h) => h?.startsWith(`${facts.links.portfolio}projects/`))).toBe(true)
+})

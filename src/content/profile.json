@@ -120,6 +120,7 @@
       "title": "ECI-Centauri | NASA Space Apps 2025",
       "category": "featured",
       "featured": true,
+      "caseStudy": true,
       "icon": "🚀",
       "tags": [
         "React",
@@ -152,6 +153,7 @@
       "title": "Agentic Security Auditor",
       "category": "security",
       "featured": false,
+      "caseStudy": true,
       "icon": "🕵️",
       "tags": [
         "Python",
@@ -177,6 +179,7 @@
       "title": "Compass | Agentic Onboarding Assistant",
       "category": "ai-ml",
       "featured": false,
+      "caseStudy": true,
       "icon": "🧭",
       "tags": [
         "React",
@@ -205,6 +208,7 @@
       "title": "Macenplast | Voice-Guided Warehouse Picking",
       "category": "fullstack",
       "featured": false,
+      "caseStudy": true,
       "icon": "🎧",
       "tags": [
         "FastAPI",
@@ -306,6 +310,7 @@
       "title": "RAG LangChain + Pinecone",
       "category": "ai-ml",
       "featured": false,
+      "caseStudy": true,
       "icon": "🤖",
       "tags": [
         "Python",
@@ -354,6 +359,7 @@
       "title": "Twitter-like Microservices",
       "category": "cloud-architecture",
       "featured": false,
+      "caseStudy": true,
       "icon": "🐦",
       "tags": [
         "Java",
