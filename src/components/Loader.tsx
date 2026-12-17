@@ -1,12 +1,37 @@
 import { useEffect, useRef, useState } from 'react'
-import { gsap } from '../lib/motion'
+import { gsap, prefersReducedMotion } from '../lib/motion'
+
+const SEEN_KEY = 'warmed-up'
+
+/** The countdown plays once per session; reduced-motion visitors never see it. */
+const shouldSkip = () => {
+  if (prefersReducedMotion()) return true
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+const markSeen = () => {
+  try {
+    sessionStorage.setItem(SEEN_KEY, '1')
+  } catch {
+    // Storage unavailable: the loader plays again next time, nothing else breaks
+  }
+}
 
 /** Shot-clock style preloader that counts to 100 and splits open like a curtain. */
 export default function Loader({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null)
   const [n, setN] = useState(0)
+  const [skip] = useState(shouldSkip)
 
   useEffect(() => {
+    if (skip) {
+      onDone()
+      return
+    }
     const counter = { v: 0 }
     const ctx = gsap.context(() => {
       const tl = gsap.timeline()
@@ -20,10 +45,13 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         .to('.loader-word', { yPercent: -100, stagger: 0.05, duration: 0.5, ease: 'power3.in' }, '-=0.2')
         .to('.loader-half', { yPercent: (i) => (i === 0 ? -100 : 100), duration: 0.9, ease: 'expo.inOut' }, '-=0.1')
         .add(onDone, '-=0.55')
+        .add(markSeen)
         .set(root.current, { display: 'none' })
     }, root)
     return () => ctx.revert()
-  }, [onDone])
+  }, [onDone, skip])
+
+  if (skip) return null
 
   return (
     <div ref={root} className="loader" aria-hidden>

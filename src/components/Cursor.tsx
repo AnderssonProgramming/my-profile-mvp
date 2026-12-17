@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { isTouch } from '../lib/motion'
+import { isTouch, prefersReducedMotion } from '../lib/motion'
 
 /** Ring cursor that lerps behind the pointer and morphs over anything with [data-cursor]. */
 export default function Cursor() {
@@ -8,7 +8,8 @@ export default function Cursor() {
   const label = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    if (isTouch()) return
+    // Touch screens have no pointer; reduced-motion visitors keep the native cursor instead of a lagging ring
+    if (isTouch() || prefersReducedMotion()) return
     const pos = { x: innerWidth / 2, y: innerHeight / 2 }
     const target = { ...pos }
     let raf = 0

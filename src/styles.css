@@ -64,6 +64,12 @@ a {
   background: var(--orange);
   color: #000;
 }
+/* Keyboard focus: same ring as the portfolio. Mouse clicks don't trigger it. */
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
 
 .mono {
   font-family: var(--mono);

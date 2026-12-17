@@ -47,7 +47,13 @@ export default function VisionLab() {
   const [mode, setMode] = useState<Mode>('squat')
   const [status, setStatus] = useState<Status>('idle')
   const [reps, setReps] = useState(0)
-  const [jointAngle, setJointAngle] = useState(0)
+  // The angle changes every frame: write it to the DOM directly instead of re-rendering React 60×/s
+  const angleLabel = useRef<HTMLSpanElement>(null)
+  const angleBar = useRef<HTMLDivElement>(null)
+  const showAngle = (deg: number) => {
+    if (angleLabel.current) angleLabel.current.textContent = `${deg}°`
+    if (angleBar.current) angleBar.current.style.transform = `scaleX(${deg / 180})`
+  }
   const [error, setError] = useState('')
   const [rfOn, setRfOn] = useState(false)
 
@@ -126,7 +132,12 @@ export default function VisionLab() {
       const tick = async () => {
         if (!rf.current || !video.current || video.current.readyState < 2) return
         const bmp = await createImageBitmap(video.current)
-        const preds = (await rf.current.engine.infer(rf.current.id, new CVImage(bmp))) as unknown as Box[]
+        let preds: Box[]
+        try {
+          preds = (await rf.current.engine.infer(rf.current.id, new CVImage(bmp))) as unknown as Box[]
+        } finally {
+          bmp.close() // release the frame's GPU/CPU memory; one is created every 120 ms
+        }
         boxes.current = preds
         setTimeout(tick, 120)
       }
@@ -158,7 +169,7 @@ export default function VisionLab() {
         .map((j) => ({ j, vis: j.reduce((s, i) => s + (pose[i].visibility ?? 0), 0) }))
         .sort((a, b) => b.vis - a.vis)[0].j
       const deg = angle(pose[side[0]], pose[side[1]], pose[side[2]])
-      setJointAngle(Math.round(deg))
+      showAngle(Math.round(deg))
       const goingDown = cfg.down < cfg.up ? deg < cfg.down : deg > cfg.down
       const goingUp = cfg.down < cfg.up ? deg > cfg.up : deg < cfg.up
       if (phase.current === 'up' && goingDown) phase.current = 'down'
@@ -273,10 +284,10 @@ export default function VisionLab() {
           <div className="lab-gauge">
             <div className="lab-gauge-head mono">
               <span>JOINT ANGLE</span>
-              <span>{jointAngle}°</span>
+              <span ref={angleLabel}>0°</span>
             </div>
             <div className="lab-gauge-bar">
-              <div style={{ transform: `scaleX(${jointAngle / 180})` }} />
+              <div ref={angleBar} style={{ transform: 'scaleX(0)' }} />
             </div>
           </div>
           <p className="lab-cue">{cfg.cue}</p>
