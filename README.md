@@ -20,6 +20,10 @@ Personal landing page for **Andersson David Sánchez Méndez**: software enginee
 
 Also: custom morphing cursor, magnetic buttons, film grain, smooth scroll, `prefers-reduced-motion` support, and responsive layouts down to phone width.
 
+## Shared content and brand
+
+Facts (roles, dates, projects, links) are owned by the portfolio repo and synced into `src/content/profile.json` before every `dev` and `build` (`scripts/sync-content.mjs`: sibling checkout, then the published `https://anderssonprogramming.github.io/profile.json`, then the committed copy). `src/data.ts` only adds this site's voice, keyed by id. Colours and type come from `src/brand-tokens.css`, a copy of the portfolio's `src/styles/brand-tokens.css`.
+
 ## Run it
 
 ```bash

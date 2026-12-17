@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/sync-content.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/sync-content.mjs",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "analyze:court": "node --env-file=.env scripts/analyze-court.mjs"

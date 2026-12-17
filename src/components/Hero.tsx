@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, motion, scrollToTarget } from '../lib/motion'
-import { profile, offCourt } from '../data'
+import { profile, offCourt, roles } from '../data'
 import Magnetic from './Magnetic'
 import PlayerCard from './PlayerCard'
 
-const roles = ['Software Engineer', 'Full-Stack Developer', 'Teaching & Research Assistant', 'HYROX Athlete', 'Hooper']
 
 function Split({ text, className }: { text: string; className?: string }) {
   return (
