@@ -1,0 +1,62 @@
+name: Quality
+
+# Type checks, end-to-end + accessibility tests, and Lighthouse budgets.
+# Make "Quality / tests" and "Quality / lighthouse" required checks in branch protection
+# so main (which deploys) only receives changes that pass.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # No Roboflow variables here on purpose: tests must not spend calls on the hosted model
+      - run: npm run build
+      - run: npm run typecheck:e2e
+      - run: npx playwright install --with-deps chromium
+      # Content, motion, AI Coach (synthetic webcam) and axe accessibility
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Budgets live in lighthouserc.json; reports are kept as an artifact, not uploaded anywhere public
+      - run: npx lhci autorun
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports/
+          retention-days: 14
