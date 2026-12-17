@@ -1,4 +1,4 @@
-import facts from './content/profile.json'
+import facts from './content/profile.json' with { type: 'json' }
 
 /*
  * Facts (names, roles, dates, projects, links) come from src/content/profile.json, which

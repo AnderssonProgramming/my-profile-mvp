@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { gsap } from '../lib/motion'
+import { gsap, prefersReducedMotion } from '../lib/motion'
 import { brand } from '../lib/brand'
 import photo from '../assets/court-shot.jpg'
 import result from '../court-detections.json'
@@ -129,6 +129,14 @@ export default function CourtVision() {
   }, [active])
 
   useEffect(() => {
+    // Reduced motion: skip the 3.5 s scan and show every detection straight away
+    if (prefersReducedMotion()) {
+      state.current.scan = 1
+      if (scanLine.current) scanLine.current.style.opacity = '0'
+      setRevealed(order.length)
+      render()
+      return
+    }
     const ctx = gsap.context(() => {
       gsap
         .timeline({ scrollTrigger: { trigger: '.cv-frame', start: 'top 70%' } })

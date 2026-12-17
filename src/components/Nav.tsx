@@ -28,9 +28,10 @@ export default function Nav() {
   }
   return (
     <header className={`nav ${open ? 'is-open' : ''}`}>
-      <button className="nav-logo" onClick={() => go('#top')} data-cursor="TOP" aria-label="Back to top">
+      <button className="nav-logo" onClick={() => go('#top')} data-cursor="TOP">
         <span className="nav-logo-ball" />
         AS<span className="accent">.</span>
+        <span className="sr-only"> Back to top</span>
       </button>
       <nav className="nav-links" aria-label="Sections">
         {links.map(([href, label]) => (

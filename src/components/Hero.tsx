@@ -4,10 +4,11 @@ import { profile, offCourt, roles } from '../data'
 import Magnetic from './Magnetic'
 import PlayerCard from './PlayerCard'
 
-
 function Split({ text, className }: { text: string; className?: string }) {
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      {/* screen readers get the word once; the per-letter spans are only for animation */}
+      <span className="sr-only">{text}</span>
       {[...text].map((c, i) => (
         <span key={i} className="char-mask" aria-hidden>
           <span className="char">{c === ' ' ? ' ' : c}</span>

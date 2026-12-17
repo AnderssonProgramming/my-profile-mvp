@@ -47,7 +47,7 @@ export default function App() {
       <Loader onDone={onLoaded} />
       <Cursor />
       <div className="grain" aria-hidden />
-      <div className={`stage-wrap ${stageActive ? '' : 'is-off'}`}>
+      <div className={`stage-wrap ${stageActive ? '' : 'is-off'}`} aria-hidden>
         <Suspense fallback={null}>
           <Stage active={stageActive} />
         </Suspense>
