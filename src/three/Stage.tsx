@@ -4,6 +4,7 @@ import { Suspense, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { brand } from '../lib/brand'
 import { createBasketballMaps } from './textures'
+import SplatFigure from './SplatFigure'
 import { motion, lerp, range, easeInOut, easeOut } from '../lib/motion'
 
 const HOOP = new THREE.Vector3(2.25, 1.05, 0)
@@ -209,6 +210,7 @@ export default function Stage({ active }: { active: boolean }) {
         <directionalLight position={[4, 6, 5]} intensity={2.2} color="#fff0de" />
         <pointLight position={[-4, -2, 3]} intensity={40} color={brand.orange} />
         <pointLight position={[4, 3, -2]} intensity={25} color={brand.blue} />
+        <SplatFigure />
         <Ball />
         <Hoop />
         <GymProps />

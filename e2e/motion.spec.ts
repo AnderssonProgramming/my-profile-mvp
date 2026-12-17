@@ -44,3 +44,15 @@ test('reduced motion: court-vision detections are listed without waiting for the
   expect(await items.count()).toBeGreaterThan(0)
   for (const li of await items.all()) await expect(li).toHaveClass(/\bis-in\b/)
 })
+
+// The hero splat (src/three/SplatFigure.tsx). The tier depends on the GPU, so each is forced.
+// A shader that fails to compile makes three.js log a console error, which fails the test.
+for (const tier of ['high', 'still', 'off'] as const) {
+  test(`hero splat renders cleanly at tier ${tier}`, async ({ page, isMobile }) => {
+    test.skip(isMobile, 'the figure is left out on narrow screens')
+    await page.addInitScript(() => sessionStorage.setItem('warmed-up', '1'))
+    await page.goto(`./?splat=${tier}`)
+    await expect(page.locator('.stage canvas, canvas.stage')).toBeAttached({ timeout: 20_000 })
+    await page.waitForTimeout(2500) // a few frames, so the splat shaders compile and draw
+  })
+}
