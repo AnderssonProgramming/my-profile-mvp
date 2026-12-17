@@ -3,6 +3,7 @@ import { Sparkles } from '@react-three/drei'
 import { XR, createXRStore, useXR } from '@react-three/xr'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { brand } from '../lib/brand'
 import { createBasketballMaps, createCourtTexture } from './textures'
 
 export const xrStore = createXRStore({ emulate: false })
@@ -227,7 +228,7 @@ function Game({ onStats, moving }: { onStats: (s: CourtStats) => void; moving: b
       </mesh>
       <mesh ref={reticle} position={[0, RIM_Y, HOOP_Z + 0.02]}>
         <ringGeometry args={[0.07, 0.09, 32]} />
-        <meshBasicMaterial color="#ffd400" transparent opacity={0.9} depthTest={false} />
+        <meshBasicMaterial color={brand.yellow} transparent opacity={0.9} depthTest={false} />
       </mesh>
     </>
   )
@@ -237,12 +238,12 @@ function Arena() {
   const isAR = useXR((s) => s.mode === 'immersive-ar')
   return (
     <>
-      {!isAR && <color attach="background" args={['#07070a']} />}
-      {!isAR && <fog attach="fog" args={['#07070a', 9, 22]} />}
+      {!isAR && <color attach="background" args={[brand.ink]} />}
+      {!isAR && <fog attach="fog" args={[brand.ink, 9, 22]} />}
       <ambientLight intensity={0.5} />
       <spotLight position={[0, 9, HOOP_Z + 2]} angle={0.6} penumbra={0.6} intensity={180} color="#fff3e0" castShadow />
-      <spotLight position={[-6, 7, 2]} angle={0.7} penumbra={1} intensity={90} color="#ff5a1f" />
-      <spotLight position={[6, 7, 2]} angle={0.7} penumbra={1} intensity={90} color="#3d7bff" />
+      <spotLight position={[-6, 7, 2]} angle={0.7} penumbra={1} intensity={90} color={brand.orange} />
+      <spotLight position={[6, 7, 2]} angle={0.7} penumbra={1} intensity={90} color={brand.blue} />
       <Floor />
       {!isAR && <Sparkles count={120} scale={[16, 8, 14]} position={[0, 4, -2]} size={3} speed={0.3} color="#ffb070" />}
     </>

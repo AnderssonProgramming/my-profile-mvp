@@ -1,0 +1,70 @@
+/*
+ * Andersson brand tokens: the single source of colour, type and motion values
+ * shared by both sites:
+ *   - AnderssonProgramming.github.io (professional portfolio, blue-led)
+ *   - my-profile-mvp                 (athlete site, orange-led)
+ *
+ * Canonical copy: AnderssonProgramming.github.io/src/styles/brand-tokens.css
+ * my-profile-mvp/src/brand-tokens.css must stay byte-identical; edit here, then copy.
+ *
+ * Only raw values live here. Each site maps them to its own semantic names.
+ * Contrast (WCAG AA) was checked for every text pairing the sites use:
+ *   neutral-400 on ink 6.9:1 · neutral-500 on ink 5.2:1 · blue-600 on white 5.4:1 · white on blue-600 5.4:1
+ */
+
+:root {
+  /* ---- Core ---- */
+  --brand-ink: #07070a; /* page background, dark */
+  --brand-paper: #f4f1ec; /* primary text on dark, warm off-white */
+
+  /* ---- Neutral: warm at the light end, near-black like the stage at the dark end ---- */
+  --brand-neutral-50: #faf8f5;
+  --brand-neutral-100: #f4f1ec;
+  --brand-neutral-200: #e7e3dc;
+  --brand-neutral-300: #d0cbc2;
+  --brand-neutral-400: #9a978f;
+  --brand-neutral-500: #85817a;
+  --brand-neutral-600: #5d5a54;
+  --brand-neutral-700: #3f3d39;
+  --brand-neutral-800: #1f1f25;
+  --brand-neutral-900: #0e0e13;
+  --brand-neutral-950: #07070a;
+
+  /* ---- Blue: the cool accent. Lead on the portfolio, secondary on the athlete site ---- */
+  --brand-blue-50: #eef4ff;
+  --brand-blue-100: #dce7ff;
+  --brand-blue-200: #bfd3ff;
+  --brand-blue-300: #94b5ff;
+  --brand-blue-400: #6b96ff;
+  --brand-blue-500: #3d7bff;
+  --brand-blue-600: #2a5fe6;
+  --brand-blue-700: #2350c4;
+  --brand-blue-800: #1f4299;
+  --brand-blue-900: #1c3677;
+  --brand-blue-950: #121f45;
+
+  /* ---- Orange: the signature accent. Lead on the athlete site, small touches on the portfolio ---- */
+  --brand-orange-50: #fff4ee;
+  --brand-orange-100: #ffe4d5;
+  --brand-orange-200: #ffc4a8;
+  --brand-orange-300: #ff9e73;
+  --brand-orange-400: #ff7a45;
+  --brand-orange-500: #ff5a1f;
+  --brand-orange-600: #e8460c;
+  --brand-orange-700: #c2410c;
+  --brand-orange-800: #9a3412;
+  --brand-orange-900: #7c2d12;
+  --brand-orange-950: #431407;
+
+  /* ---- Support accents ---- */
+  --brand-yellow: #ffd400; /* milestones, highlights */
+  --brand-green: #2bff88; /* live / current / success */
+
+  /* ---- Type ---- */
+  --brand-font-display: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+  --brand-font-sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --brand-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ---- Motion ---- */
+  --brand-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { PoseLandmarker, NormalizedLandmark } from '@mediapipe/tasks-vision'
 import { gsap } from '../lib/motion'
+import { brand } from '../lib/brand'
 import Magnetic from './Magnetic'
 
 type Mode = 'squat' | 'curl' | 'press'
@@ -164,18 +165,18 @@ export default function VisionLab() {
       else if (phase.current === 'down' && goingUp) {
         phase.current = 'up'
         setReps((r) => r + 1)
-        gsap.fromTo('.lab-reps strong', { scale: 1.6, color: '#ffd400' }, { scale: 1, color: '#fff', duration: 0.6, ease: 'back.out(3)' })
+        gsap.fromTo('.lab-reps strong', { scale: 1.6, color: brand.yellow }, { scale: 1, color: brand.paper, duration: 0.6, ease: 'back.out(3)' })
       }
       // skeleton
       g.lineCap = 'round'
-      g.shadowColor = '#ff5a1f'
+      g.shadowColor = brand.orange
       g.shadowBlur = 18
       for (const [a, b] of BONES) {
         const pa = pose[a]
         const pb = pose[b]
         if ((pa.visibility ?? 1) < 0.4 || (pb.visibility ?? 1) < 0.4) continue
         const hot = side.includes(a) && side.includes(b)
-        g.strokeStyle = hot ? '#ffd400' : 'rgba(255,90,31,0.9)'
+        g.strokeStyle = hot ? brand.yellow : 'rgba(255,90,31,0.9)'
         g.lineWidth = hot ? 10 : 6
         g.beginPath()
         g.moveTo(pa.x * W, pa.y * H)
@@ -193,7 +194,7 @@ export default function VisionLab() {
       }
       // angle arc at the tracked joint
       const j = pose[side[1]]
-      g.strokeStyle = '#ffd400'
+      g.strokeStyle = brand.yellow
       g.lineWidth = 4
       g.beginPath()
       g.arc(j.x * W, j.y * H, 42, 0, (deg / 180) * Math.PI)
@@ -203,10 +204,10 @@ export default function VisionLab() {
     for (const b of boxes.current) {
       if (!b.bbox) continue
       const { x, y, width, height } = b.bbox
-      g.strokeStyle = '#3d7bff'
+      g.strokeStyle = brand.blue
       g.lineWidth = 4
       g.strokeRect(x - width / 2, y - height / 2, width, height)
-      g.fillStyle = '#3d7bff'
+      g.fillStyle = brand.blue
       g.font = '600 22px "JetBrains Mono", monospace'
       g.fillText(`${b.class ?? 'object'} ${Math.round((b.confidence ?? 0) * 100)}%`, x - width / 2 + 6, y - height / 2 - 8)
     }

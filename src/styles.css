@@ -1,17 +1,21 @@
+@import './brand-tokens.css';
+
+/* Semantic names for this site, mapped to the shared brand tokens (see brand-tokens.css) */
 :root {
-  --bg: #07070a;
-  --bg-2: #0e0e13;
+  --bg: var(--brand-ink);
+  --bg-2: var(--brand-neutral-900);
   --line: rgba(255, 255, 255, 0.1);
-  --text: #f4f1ec;
-  --muted: #9a978f;
-  --orange: #ff5a1f;
-  --yellow: #ffd400;
-  --blue: #3d7bff;
-  --display: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
-  --sans: 'Inter Tight', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --text: var(--brand-paper);
+  --muted: var(--brand-neutral-400);
+  --orange: var(--brand-orange-500);
+  --yellow: var(--brand-yellow);
+  --blue: var(--brand-blue-500);
+  --green: var(--brand-green);
+  --display: var(--brand-font-display);
+  --sans: var(--brand-font-sans);
+  --mono: var(--brand-font-mono);
   --gutter: clamp(16px, 4vw, 64px);
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: var(--brand-ease);
   color-scheme: dark;
 }
 
@@ -354,8 +358,8 @@ html:not(.has-cursor) .cursor-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #2bff88;
-  box-shadow: 0 0 12px #2bff88;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
   animation: blink 1.6s infinite;
 }
 @keyframes blink {
@@ -692,8 +696,8 @@ html:not(.has-cursor) .cursor-dot {
   right: 0;
   top: 8%;
   height: 10%;
-  border-top: 2px solid #2bff88;
-  border-bottom: 2px solid #2bff88;
+  border-top: 2px solid var(--green);
+  border-bottom: 2px solid var(--green);
 }
 .shot-meter dl {
   display: grid;
@@ -1321,7 +1325,7 @@ html:not(.has-cursor) .cursor-dot {
   padding: 3px 8px;
   border-radius: 6px;
   background: rgba(43, 255, 136, 0.12);
-  color: #2bff88;
+  color: var(--green);
 }
 .tl-badge.gold {
   background: rgba(255, 212, 0, 0.14);
