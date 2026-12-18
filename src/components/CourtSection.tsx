@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { CourtStats } from '../three/Court'
 import Magnetic from './Magnetic'
+import WebGLBoundary from './WebGLBoundary'
 
 const Court = lazy(() => import('../three/Court'))
 
@@ -50,9 +51,13 @@ export default function CourtSection() {
 
       <div className={`court-frame ${on ? 'is-on' : ''}`}>
         {on ? (
-          <Suspense fallback={<div className="court-loading mono">Building the arena…</div>}>
-            <Court onStats={onStats} moving={moving} />
-          </Suspense>
+          <WebGLBoundary
+            fallback={<div className="court-loading mono">The court needs WebGL, which this browser has turned off.</div>}
+          >
+            <Suspense fallback={<div className="court-loading mono">Building the arena…</div>}>
+              <Court onStats={onStats} moving={moving} />
+            </Suspense>
+          </WebGLBoundary>
         ) : (
           <div className="court-poster">
             <div className="court-poster-hoop" aria-hidden>
