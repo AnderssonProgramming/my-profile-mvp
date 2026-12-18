@@ -72,7 +72,12 @@ export default function Contact() {
           ['Download CV', profile.cv],
         ].map(([label, href]) => (
           <Magnetic key={label}>
-            <a className="btn btn-ghost" href={href} target="_blank" rel="noreferrer">
+            <a
+              className="btn btn-ghost"
+              href={href}
+              // the portfolio opens in this tab so the cross-site transition can run
+              {...(href === profile.portfolio ? {} : { target: '_blank', rel: 'noreferrer' })}
+            >
               <span>{label} ↗</span>
             </a>
           </Magnetic>

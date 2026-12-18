@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "person": {
+    "fullName": "Andersson David Sánchez Méndez",
+    "firstName": "Andersson",
+    "lastName": "Sánchez",
+    "location": "Bogotá, Colombia",
+    "email": "anderssondavidsanchez@gmail.com"
+  },
+  "links": {
+    "github": "https://github.com/AnderssonProgramming",
+    "linkedin": "https://www.linkedin.com/in/anderssonsm",
+    "portfolio": "https://anderssonprogramming.github.io/",
+    "athlete": "https://anderssonprogramming.github.io/my-profile-mvp/",
+    "cv": "https://anderssonprogramming.github.io/CV%20-%20ANDERSSON%20D%20SANCHEZ%20M%20-%20EN.pdf",
+    "atsCv": "https://anderssonprogramming.github.io/Andersson_Sanchez_CV_ATS.pdf"
+  },
+  "headline": [
+    "QA Engineer at Accenture",
+    "Software Engineering Research Assistant",
+    "Full-Stack Developer"
+  ],
+  "achievements": {
+    "nasaSpaceApps": {
+      "year": 2025,
+      "rank": 45,
+      "teams": "18,000+",
+      "team": "ECI Centauri"
+    }
+  },
+  "experience": [
+    {
+      "id": "accenture",
+      "title": "Custom Software Engineering Associate — QA Support",
+      "org": "Accenture Colombia · BBVA Project",
+      "position": "Quality Assurance · BPM Process Testing",
+      "start": "2026-07",
+      "end": null,
+      "current": true,
+      "milestone": false,
+      "icon": "🚀",
+      "description": "Quality assurance for multiple business processes on the BBVA project, using CAP and Bonita for process administration and BPM workflow management across Community and Enterprise environments. I analyze, design, and execute test cases across the end-to-end transactional flow to validate process quality and system behavior."
+    },
+    {
+      "id": "research-assistant",
+      "title": "Research Assistant – Software Engineering",
+      "org": "Escuela Colombiana de Ingeniería Julio Garavito",
+      "position": "Software Engineering Foundations Area",
+      "start": "2026-10",
+      "end": null,
+      "current": true,
+      "milestone": false,
+      "icon": "🔬",
+      "description": "Continuing my Teaching Assistant work with a stronger focus on research: reviewing literature, designing and running experiments, and documenting findings in software engineering. I still contribute to Data Models and Services (MYSD) and Object-Oriented Development (DOPO), bringing evidence-based tools and methodologies from current research and industry practice into student projects."
+    },
+    {
+      "id": "monitor-fundamentals",
+      "title": "Academic Monitor – Software Engineering Fundamentals",
+      "org": "Escuela Colombiana de Ingeniería Julio Garavito",
+      "position": "Teaching Assistant · MYSD & DOPO",
+      "start": "2026-02",
+      "end": "2026-09",
+      "current": false,
+      "milestone": false,
+      "icon": "📚",
+      "description": "Led the definition of tools, methodologies, technologies, and industry best practices used in student projects for Data Models and Services (MYSD) and Object-Oriented Development (DOPO), aligning academic work with real-world software engineering standards. Supported data modeling and SQL-based solutions in MYSD and object-oriented design with Java in DOPO, promoting clean architecture and maintainable code."
+    },
+    {
+      "id": "monitor-oop",
+      "title": "Academic Monitor – Object-Oriented Programming",
+      "org": "Escuela Colombiana de Ingeniería Julio Garavito",
+      "position": "Teaching Assistant",
+      "start": "2025-08",
+      "end": "2025-12",
+      "current": false,
+      "milestone": false,
+      "icon": "☕",
+      "description": "Supported students in applying core OOP principles in Java (encapsulation, inheritance, polymorphism, and abstraction), guiding the implementation of object-oriented solutions and promoting good coding practices, design principles, and SOLID."
+    },
+    {
+      "id": "nasa-finalist",
+      "title": "NASA Space Apps Challenge 2025 – Global Finalist",
+      "org": "NASA International Space Apps Challenge",
+      "position": "Software Engineer · Team ECI Centauri",
+      "start": "2025-09",
+      "end": "2025-10",
+      "current": false,
+      "milestone": true,
+      "icon": "🌍",
+      "description": "Global Finalist, top 45 of 18,000+ teams worldwide, in the advanced-difficulty challenge \"A World Away: Hunting for Exoplanets with AI\". I engineered the React + TypeScript interface with Three.js 3D models and real-time light-curve visualization, built the FastAPI backend serving CNN predictions trained on Kepler and TESS data, and set up Azure deployment with CI/CD pipelines for the global judging committee."
+    },
+    {
+      "id": "monitor-databases",
+      "title": "Academic Monitor – Data Models and Databases",
+      "org": "Escuela Colombiana de Ingeniería Julio Garavito",
+      "position": "Teaching Assistant",
+      "start": "2025-02",
+      "end": "2025-06",
+      "current": false,
+      "milestone": false,
+      "icon": "🗄️",
+      "description": "Guided students in relational database design, data modeling, and SQL development using Oracle SQL Developer, reinforcing fundamental database concepts."
+    },
+    {
+      "id": "acofi-member",
+      "title": "ACOFI University Committee Member",
+      "org": "Asociación Colombiana de Facultades de Ingeniería",
+      "position": "Committee Member",
+      "start": "2025-01",
+      "end": null,
+      "current": true,
+      "milestone": false,
+      "icon": "🏛️",
+      "description": "Active member of Colombia's engineering faculty association, contributing to engineering education initiatives. Co-authored and presented a paper and poster at WEEF 2026 (IFEES & GEDC) in Cartagena."
+    }
+  ],
+  "projects": [
+    {
+      "id": "eci-centauri",
+      "title": "ECI-Centauri | NASA Space Apps 2025",
+      "category": "featured",
+      "featured": true,
+      "caseStudy": true,
+      "icon": "🚀",
+      "tags": [
+        "React",
+        "TypeScript",
+        "FastAPI",
+        "TensorFlow",
+        "PostgreSQL",
+        "Three.js",
+        "Claude AI"
+      ],
+      "links": [
+        {
+          "name": "Frontend",
+          "url": "https://github.com/JAPV-X2612/ECI-Centauri-Frontend"
+        },
+        {
+          "name": "Backend",
+          "url": "https://github.com/JAPV-X2612/ECI-Centauri-Backend"
+        },
+        {
+          "name": "ML Model",
+          "url": "https://github.com/Ch0comilo/astronet-cnn-v3"
+        }
+      ],
+      "ghStars": 3,
+      "description": "AI-powered exoplanet detection system. Web interface with 3D planet visualization, interactive light curves, Claude AI chatbot, and real-time predictions. FastAPI backend with JWT authentication and CNN model trained with Kepler and TESS data."
+    },
+    {
+      "id": "agentic-security-auditor",
+      "title": "Agentic Security Auditor",
+      "category": "security",
+      "featured": false,
+      "caseStudy": true,
+      "icon": "🕵️",
+      "tags": [
+        "Python",
+        "LangGraph",
+        "Claude",
+        "Multi-Agent",
+        "Trivy",
+        "Semgrep",
+        "Gitleaks",
+        "GitHub Actions"
+      ],
+      "links": [
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/agentic-security-auditor"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Multi-agent security auditor for Node.js/TypeScript repositories built on LangGraph and Claude. Scans with npm audit, Trivy, Semgrep, and Gitleaks, triages findings by CVSS, auto-patches and re-validates fixes, then gates deployment to Netlify or the Play Store in CI."
+    },
+    {
+      "id": "compass-agentic-harness",
+      "title": "Compass | Agentic Onboarding Assistant",
+      "category": "ai-ml",
+      "featured": false,
+      "caseStudy": true,
+      "icon": "🧭",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Claude API",
+        "Ollama",
+        "Vite",
+        "Vitest",
+        "Agentic Coding"
+      ],
+      "links": [
+        {
+          "name": "Live Demo",
+          "url": "https://agentichs.netlify.app"
+        },
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/agentic-harness"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Conversational onboarding assistant for junior developers, built under an AI harness where the coding agent works to a written contract. React + TypeScript chat that runs on Claude or local Ollama engines, with streaming, persistence, Vitest coverage, and headless-Chrome verification."
+    },
+    {
+      "id": "macenplast-voice-picking",
+      "title": "Macenplast | Voice-Guided Warehouse Picking",
+      "category": "fullstack",
+      "featured": false,
+      "caseStudy": true,
+      "icon": "🎧",
+      "tags": [
+        "FastAPI",
+        "PostgreSQL",
+        "React",
+        "TypeScript",
+        "PWA",
+        "ElevenLabs",
+        "Docker Compose"
+      ],
+      "links": [
+        {
+          "name": "Live Demo",
+          "url": "https://macenplast-voice-picking.vercel.app"
+        },
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/macenplast-voice-picking"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Voice-guided picking system for a real warehouse: spoken Spanish pick instructions over a Bluetooth headset, barcode confirmation with Poka-Yoke blocking to prevent picking errors, and an offline-capable PWA. FastAPI + PostgreSQL backend, React/TypeScript frontend, and ElevenLabs text-to-speech."
+    },
+    {
+      "id": "logiflow",
+      "title": "LogiFlow | Real-Time Fleet Routing",
+      "category": "cloud-architecture",
+      "featured": false,
+      "icon": "🚚",
+      "tags": [
+        "NestJS",
+        "TypeScript",
+        "gRPC",
+        "WebSockets",
+        "VROOM",
+        "n8n",
+        "Terraform",
+        "Azure"
+      ],
+      "links": [
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/logiflow-cybersecurity-seminar"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Cloud-native monorepo for an AI-powered fleet routing platform that solves the Vehicle Routing Problem in real time for Colombian logistics. NestJS microservices over gRPC and WebSockets, VROOM optimization, n8n automation, PostgreSQL and Redis, provisioned with Terraform on Azure with automated CI/CD."
+    },
+    {
+      "id": "secure-application-design",
+      "title": "Secure Application Design",
+      "category": "security",
+      "featured": false,
+      "icon": "🛡️",
+      "tags": [
+        "Java 17",
+        "Spring Boot",
+        "Apache HTTPD",
+        "AWS EC2",
+        "HTTPS/TLS",
+        "Let's Encrypt",
+        "BCrypt",
+        "Secure by Design"
+      ],
+      "links": [
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/secure-application-design"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Secure full-stack application for the Enterprise Architecture (AREP) course. Split-server architecture across two isolated AWS EC2 instances, end-to-end HTTPS via Let's Encrypt, secure asynchronous communication between Apache and Spring Boot, and BCrypt-based authentication."
+    },
+    {
+      "id": "exoplanet-ml",
+      "title": "Exoplanet ML Classifier",
+      "category": "ai-ml",
+      "featured": false,
+      "icon": "🌌",
+      "tags": [
+        "Python",
+        "Scikit-learn",
+        "XGBoost",
+        "Jupyter",
+        "CRISP-DM",
+        "Binary Classification"
+      ],
+      "links": [
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/exoplanet-ml-classifier"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Machine Learning pipeline for NASA Kepler Objects of Interest (KOI) classification. Built with Python, Scikit-Learn, and XGBoost, this reproducible workspace automates exoplanet vetting using CRISP-DM methodology, hyperparameter tuning, and SMOTE balancing."
+    },
+    {
+      "id": "rag-langchain",
+      "title": "RAG LangChain + Pinecone",
+      "category": "ai-ml",
+      "featured": false,
+      "caseStudy": true,
+      "icon": "🤖",
+      "tags": [
+        "Python",
+        "LangChain",
+        "HuggingFace",
+        "Pinecone",
+        "Groq",
+        "RAG",
+        "Vector DB"
+      ],
+      "links": [
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/rag-langchain-openai-pinecone"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Enterprise-grade Retrieval-Augmented Generation system. Features modular LangChain pipeline with HuggingFace local embeddings and Pinecone vector storage for fact-grounded AI responses, powered by Groq's high-speed LPU inference."
+    },
+    {
+      "id": "digital-wellbeing",
+      "title": "Digital Wellbeing Cloud Architecture",
+      "category": "cloud-architecture",
+      "featured": false,
+      "icon": "☁️",
+      "tags": [
+        "Kotlin",
+        "Apache Kafka",
+        "FastAPI",
+        "XGBoost",
+        "Terraform",
+        "AWS EKS",
+        "Event-driven"
+      ],
+      "links": [
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/digital-wellbeing-cloud-architecture"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Cloud-native distributed system for Computer Vision Syndrome mitigation. Four-layer event-driven architecture: Kotlin edge ingestion, Apache Kafka streaming, FastAPI microservices, and XGBoost ML inference. Automated infrastructure via Terraform, deployed on AWS EKS."
+    },
+    {
+      "id": "twitter-microservices",
+      "title": "Twitter-like Microservices",
+      "category": "cloud-architecture",
+      "featured": false,
+      "caseStudy": true,
+      "icon": "🐦",
+      "tags": [
+        "Java",
+        "Spring Boot 3",
+        "AWS Lambda",
+        "DynamoDB",
+        "Auth0",
+        "API Gateway",
+        "Serverless"
+      ],
+      "links": [
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/secure-twitter-like-microservice-auth0"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Serverless social platform showcasing architectural evolution: Spring Boot monolith → AWS Lambda microservices. Secured with Auth0, uses Amazon DynamoDB for persistence, API Gateway for routing, and React SPA frontend."
+    },
+    {
+      "id": "ioc-server",
+      "title": "IoC Application Server (MicroSpringBoot)",
+      "category": "cloud-architecture",
+      "featured": false,
+      "icon": "⚙️",
+      "tags": [
+        "Java 17",
+        "Reflection API",
+        "IoC Container",
+        "Annotation Processing",
+        "Design Patterns",
+        "Zero Dependencies"
+      ],
+      "links": [
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/ioc-application-server"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Lightweight IoC container built from scratch using Java Reflection and Meta-Object Protocols. Features annotation-based routing (@GetMapping) and parameter binding (@RequestParam) on a raw Java socket server with zero external dependencies. 100+ unit tests."
+    },
+    {
+      "id": "devsecops",
+      "title": "DevSecOps Threat Monitor",
+      "category": "security",
+      "featured": false,
+      "icon": "🔒",
+      "tags": [
+        "Cybersecurity",
+        "DevSecOps",
+        "Prometheus",
+        "Grafana",
+        "Falco",
+        "OWASP-ZAP",
+        "STRIDE"
+      ],
+      "links": [
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/devsecops-threat-monitor"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Enterprise DevSecOps Command Center with full Shift-Left (SAST/SCA) and Shift-Right (DAST/Falco) lifecycle. Monitoring stack: Prometheus + Grafana + Loki + Falco for real-time threat detection and compliance automation."
+    },
+    {
+      "id": "elysium",
+      "title": "Elysium | Lab Booking System",
+      "category": "fullstack",
+      "featured": false,
+      "icon": "📅",
+      "tags": [
+        "React",
+        "Spring Boot",
+        "MongoDB",
+        "D3.js",
+        "Azure",
+        "JWT",
+        "REST API"
+      ],
+      "links": [
+        {
+          "name": "Frontend",
+          "url": "https://github.com/AnderssonProgramming/Elysium-Front-React"
+        },
+        {
+          "name": "Backend",
+          "url": "https://github.com/LePeanutButter/elysium-back"
+        }
+      ],
+      "ghStars": 2,
+      "description": "Laboratory reservation system for Escuela Colombiana de Ingeniería. React frontend with D3.js for data visualization, Spring Boot backend with MongoDB. Includes JWT authentication, CI/CD with Azure, and Swagger documentation."
+    },
+    {
+      "id": "gender-quest",
+      "title": "Gender Quest | Educational Platform",
+      "category": "fullstack",
+      "featured": false,
+      "icon": "🎓",
+      "tags": [
+        "Next.js",
+        "NestJS",
+        "Supabase",
+        "TypeScript",
+        "Gamification",
+        "AI",
+        "3D"
+      ],
+      "links": [
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/psoc-genericR-culturalC"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Interactive educational platform on gender roles and equality. Built with Next.js, NestJS, and Supabase. Uses gamification, AI integration, and 3D environments to teach through quizzes, chatbots, and multimedia learning."
+    },
+    {
+      "id": "poob-zombies",
+      "title": "POOB vs Zombies",
+      "category": "game",
+      "featured": false,
+      "icon": "🎮",
+      "tags": [
+        "Java",
+        "OOP",
+        "Threads",
+        "Swing",
+        "Game Dev",
+        "AI"
+      ],
+      "links": [
+        {
+          "name": "Repository",
+          "url": "https://github.com/AnderssonProgramming/POOB-VS-Zombies"
+        }
+      ],
+      "ghStars": 1,
+      "description": "Tower defense game inspired by Plants vs Zombies, developed in Java. Features AI-driven matches (PvE, PvP, Machine vs Machine), real-time gameplay with threads, save/load functionality, and custom error handling."
+    },
+    {
+      "id": "prometeo-gym",
+      "title": "Prometeo | Smart Gym Management",
+      "category": "fullstack",
+      "featured": false,
+      "icon": "💪",
+      "tags": [
+        "Spring Boot",
+        "PostgreSQL",
+        "Azure",
+        "REST API",
+        "AI",
+        "Full-Stack"
+      ],
+      "links": [
+        {
+          "name": "Backend",
+          "url": "https://github.com/AnderssonProgramming/Prometeo-Back"
+        }
+      ],
+      "ghStars": 0,
+      "description": "Smart gym management system MVP with full-stack capabilities. Built with Spring Boot backend, PostgreSQL database, Azure hosting. Provides REST APIs for reservations, equipment tracking, routines, progress tracking, and AI-powered fitness recommendations."
+    }
+  ]
+}

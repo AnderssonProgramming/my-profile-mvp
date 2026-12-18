@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { PoseLandmarker, NormalizedLandmark } from '@mediapipe/tasks-vision'
 import { gsap } from '../lib/motion'
+import { brand } from '../lib/brand'
 import Magnetic from './Magnetic'
 
 type Mode = 'squat' | 'curl' | 'press'
@@ -46,7 +47,13 @@ export default function VisionLab() {
   const [mode, setMode] = useState<Mode>('squat')
   const [status, setStatus] = useState<Status>('idle')
   const [reps, setReps] = useState(0)
-  const [jointAngle, setJointAngle] = useState(0)
+  // The angle changes every frame: write it to the DOM directly instead of re-rendering React 60×/s
+  const angleLabel = useRef<HTMLSpanElement>(null)
+  const angleBar = useRef<HTMLDivElement>(null)
+  const showAngle = (deg: number) => {
+    if (angleLabel.current) angleLabel.current.textContent = `${deg}°`
+    if (angleBar.current) angleBar.current.style.transform = `scaleX(${deg / 180})`
+  }
   const [error, setError] = useState('')
   const [rfOn, setRfOn] = useState(false)
 
@@ -125,7 +132,12 @@ export default function VisionLab() {
       const tick = async () => {
         if (!rf.current || !video.current || video.current.readyState < 2) return
         const bmp = await createImageBitmap(video.current)
-        const preds = (await rf.current.engine.infer(rf.current.id, new CVImage(bmp))) as unknown as Box[]
+        let preds: Box[]
+        try {
+          preds = (await rf.current.engine.infer(rf.current.id, new CVImage(bmp))) as unknown as Box[]
+        } finally {
+          bmp.close() // release the frame's GPU/CPU memory; one is created every 120 ms
+        }
         boxes.current = preds
         setTimeout(tick, 120)
       }
@@ -157,25 +169,25 @@ export default function VisionLab() {
         .map((j) => ({ j, vis: j.reduce((s, i) => s + (pose[i].visibility ?? 0), 0) }))
         .sort((a, b) => b.vis - a.vis)[0].j
       const deg = angle(pose[side[0]], pose[side[1]], pose[side[2]])
-      setJointAngle(Math.round(deg))
+      showAngle(Math.round(deg))
       const goingDown = cfg.down < cfg.up ? deg < cfg.down : deg > cfg.down
       const goingUp = cfg.down < cfg.up ? deg > cfg.up : deg < cfg.up
       if (phase.current === 'up' && goingDown) phase.current = 'down'
       else if (phase.current === 'down' && goingUp) {
         phase.current = 'up'
         setReps((r) => r + 1)
-        gsap.fromTo('.lab-reps strong', { scale: 1.6, color: '#ffd400' }, { scale: 1, color: '#fff', duration: 0.6, ease: 'back.out(3)' })
+        gsap.fromTo('.lab-reps strong', { scale: 1.6, color: brand.yellow }, { scale: 1, color: brand.paper, duration: 0.6, ease: 'back.out(3)' })
       }
       // skeleton
       g.lineCap = 'round'
-      g.shadowColor = '#ff5a1f'
+      g.shadowColor = brand.orange
       g.shadowBlur = 18
       for (const [a, b] of BONES) {
         const pa = pose[a]
         const pb = pose[b]
         if ((pa.visibility ?? 1) < 0.4 || (pb.visibility ?? 1) < 0.4) continue
         const hot = side.includes(a) && side.includes(b)
-        g.strokeStyle = hot ? '#ffd400' : 'rgba(255,90,31,0.9)'
+        g.strokeStyle = hot ? brand.yellow : 'rgba(255,90,31,0.9)'
         g.lineWidth = hot ? 10 : 6
         g.beginPath()
         g.moveTo(pa.x * W, pa.y * H)
@@ -193,7 +205,7 @@ export default function VisionLab() {
       }
       // angle arc at the tracked joint
       const j = pose[side[1]]
-      g.strokeStyle = '#ffd400'
+      g.strokeStyle = brand.yellow
       g.lineWidth = 4
       g.beginPath()
       g.arc(j.x * W, j.y * H, 42, 0, (deg / 180) * Math.PI)
@@ -203,10 +215,10 @@ export default function VisionLab() {
     for (const b of boxes.current) {
       if (!b.bbox) continue
       const { x, y, width, height } = b.bbox
-      g.strokeStyle = '#3d7bff'
+      g.strokeStyle = brand.blue
       g.lineWidth = 4
       g.strokeRect(x - width / 2, y - height / 2, width, height)
-      g.fillStyle = '#3d7bff'
+      g.fillStyle = brand.blue
       g.font = '600 22px "JetBrains Mono", monospace'
       g.fillText(`${b.class ?? 'object'} ${Math.round((b.confidence ?? 0) * 100)}%`, x - width / 2 + 6, y - height / 2 - 8)
     }
@@ -272,10 +284,10 @@ export default function VisionLab() {
           <div className="lab-gauge">
             <div className="lab-gauge-head mono">
               <span>JOINT ANGLE</span>
-              <span>{jointAngle}°</span>
+              <span ref={angleLabel}>0°</span>
             </div>
             <div className="lab-gauge-bar">
-              <div style={{ transform: `scaleX(${jointAngle / 180})` }} />
+              <div ref={angleBar} style={{ transform: 'scaleX(0)' }} />
             </div>
           </div>
           <p className="lab-cue">{cfg.cue}</p>

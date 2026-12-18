@@ -4,10 +4,17 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/sync-content.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/sync-content.mjs",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "analyze:court": "node --env-file=.env scripts/analyze-court.mjs"
+    "analyze:court": "node --env-file=.env scripts/analyze-court.mjs",
+    "typecheck:e2e": "tsc -p tsconfig.e2e.json",
+    "test": "playwright test",
+    "test:unit": "node --experimental-strip-types --no-warnings --test tests/arc.test.ts",
+    "test:report": "playwright show-report",
+    "lighthouse": "lhci autorun"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.2.0",
@@ -22,6 +29,9 @@
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "^1.66.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.186.0",

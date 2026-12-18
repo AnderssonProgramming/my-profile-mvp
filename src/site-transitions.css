@@ -1,0 +1,35 @@
+/*
+ * Cross-site view transitions between the portfolio and the athlete site (same origin).
+ * Shared file: keep this and my-profile-mvp/src/site-transitions.css identical.
+ * Script side: site-transitions.ts.
+ */
+
+/* Both documents must opt in. Reduced-motion visitors get an ordinary navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* The same mark on both sites: it morphs between the two navbars */
+.site-logo {
+  view-transition-name: site-logo;
+}
+
+/* The arriving site expands in a circle from where the visitor clicked */
+html[data-vt='reveal']::view-transition-old(root) {
+  animation: none;
+}
+
+html[data-vt='reveal']::view-transition-new(root) {
+  animation: vt-reveal 0.7s var(--brand-ease) both;
+}
+
+@keyframes vt-reveal {
+  from {
+    clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}

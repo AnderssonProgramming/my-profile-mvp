@@ -20,6 +20,29 @@ Personal landing page for **Andersson David Sánchez Méndez**: software enginee
 
 Also: custom morphing cursor, magnetic buttons, film grain, smooth scroll, `prefers-reduced-motion` support, and responsive layouts down to phone width.
 
+## Shared content and brand
+
+Facts (roles, dates, projects, links) are owned by the portfolio repo and synced into `src/content/profile.json` before every `dev` and `build` (`scripts/sync-content.mjs`: sibling checkout, then the published `https://anderssonprogramming.github.io/profile.json`, then the committed copy). `src/data.ts` only adds this site's voice, keyed by id. Colours and type come from `src/brand-tokens.css`, a copy of the portfolio's `src/styles/brand-tokens.css`.
+
+## Quality and testing
+
+Every pull request and push to `main` runs the **Quality** workflow (`.github/workflows/quality.yml`):
+
+| Check | Tool | What it guards |
+|---|---|---|
+| Content | Playwright (desktop + Pixel 7) | Timeline, plays and contact links match what `data.ts` derives from `profile.json`; safe external links; no console errors |
+| Motion | Playwright | Loader plays once per session; reduced motion skips the loader, smooth scroll, custom cursor and the court-vision scan |
+| AI Coach | Playwright + Chrome's synthetic webcam | Camera starts, MediaPipe loads, exercises switch, camera stops and releases the stream |
+| Accessibility | axe-core | WCAG 2.1 A/AA + best practices, whole page |
+| Performance & SEO | Lighthouse CI | Accessibility 100, SEO 100, best practices ≥ 90, CLS ≤ 0.1 fail the build; performance is reported as a warning (`lighthouserc.json`) |
+
+```bash
+npm run build && npm test   # uses your installed Chrome
+npm run lighthouse          # set CHROME_PATH if Chrome isn't found
+```
+
+There are no screenshot tests here on purpose: the WebGL stage and scroll-scrubbed scenes don't render pixel-identically, so baselines would only produce noise. The AI Coach test downloads the MediaPipe runtime and model from their CDNs, like the real page.
+
 ## Run it
 
 ```bash

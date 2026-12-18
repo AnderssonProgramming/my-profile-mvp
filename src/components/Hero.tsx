@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, motion, scrollToTarget } from '../lib/motion'
-import { profile, offCourt } from '../data'
+import { profile, offCourt, roles } from '../data'
 import Magnetic from './Magnetic'
 import PlayerCard from './PlayerCard'
 
-const roles = ['Software Engineer', 'Full-Stack Developer', 'Teaching & Research Assistant', 'HYROX Athlete', 'Hooper']
-
 function Split({ text, className }: { text: string; className?: string }) {
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      {/* screen readers get the word once; the per-letter spans are only for animation */}
+      <span className="sr-only">{text}</span>
       {[...text].map((c, i) => (
         <span key={i} className="char-mask" aria-hidden>
           <span className="char">{c === ' ' ? ' ' : c}</span>

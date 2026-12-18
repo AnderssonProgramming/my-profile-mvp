@@ -1,24 +1,64 @@
+import facts from './content/profile.json' with { type: 'json' }
+
+/*
+ * Facts (names, roles, dates, projects, links) come from src/content/profile.json, which
+ * scripts/sync-content.mjs copies from the portfolio, so the two sites can't disagree.
+ * This file adds only this site's voice: the athlete framing, short bios and play names,
+ * keyed by the ids in profile.json.
+ */
+
+type Fact = (typeof facts.experience)[number]
+type ProjectFact = (typeof facts.projects)[number]
+
+function byId<T extends { id: string }>(list: T[], id: string): T {
+  const item = list.find((x) => x.id === id)
+  if (!item) throw new Error(`profile.json has no entry "${id}"`)
+  return item
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const mon = (iso: string) => MONTHS[Number(iso.slice(5, 7)) - 1]
+const month = (iso: string) => `${mon(iso)} ${iso.slice(0, 4)}`
+
+/** 'Jul 2026 — now' · 'Sep — Oct 2025' · 'Feb 2025 — Sep 2026' */
+function span(entries: Fact[]) {
+  const start = entries.map((e) => e.start).sort()[0]
+  if (entries.some((e) => e.current)) return `${month(start)} — now`
+  const end = entries.map((e) => e.end ?? e.start).sort().at(-1)!
+  return start.slice(0, 4) === end.slice(0, 4) ? `${mon(start)} — ${month(end)}` : `${month(start)} — ${month(end)}`
+}
+
+/**
+ * Both sites are served from one origin (anderssonprogramming.github.io), so links to the
+ * portfolio are root-relative: they stay on whichever host serves both, and same-origin
+ * navigation is what lets the cross-site view transition run.
+ */
+const PORTFOLIO_PATH = new URL(facts.links.portfolio).pathname
+
 export const profile = {
-  first: 'ANDERSSON',
-  last: 'SÁNCHEZ',
-  fullName: 'Andersson David Sánchez Méndez',
+  first: facts.person.firstName.toUpperCase(),
+  last: facts.person.lastName.toUpperCase(),
+  fullName: facts.person.fullName,
   role: 'Software Engineer · Athlete',
-  location: 'Bogotá, Colombia',
-  email: 'anderssondavidsanchez@gmail.com',
-  github: 'https://github.com/AnderssonProgramming',
-  linkedin: 'https://www.linkedin.com/in/anderssonsm',
-  portfolio: 'https://anderssonprogramming.github.io',
-  cv: 'Andersson_Sanchez_CV_ATS.pdf',
+  location: facts.person.location,
+  email: facts.person.email,
+  github: facts.links.github,
+  linkedin: facts.links.linkedin,
+  portfolio: PORTFOLIO_PATH,
+  cv: facts.links.atsCv,
   values: ['Discipline', 'Dedication', 'Teamwork'],
   traits: ['Leadership', 'Passion', 'Communication'],
 }
+
+/** Rotating hero line: the professional headline, then the athlete side */
+export const roles = [...facts.headline, 'HYROX Athlete', 'Hooper']
 
 export const disciplines = [
   {
     id: 'gym',
     tag: '01 / STRENGTH',
     title: 'GYM',
-    color: '#ff5a1f',
+    color: 'var(--orange)',
     stat: { value: 1, suffix: '%', label: 'better, every single day' },
     line: 'Progressive overload, applied to everything.',
     body: 'Same mindset as refactoring: show up, add a little weight, keep the form clean. Compounding beats intensity.',
@@ -28,7 +68,7 @@ export const disciplines = [
     id: 'hyrox',
     tag: '02 / ENDURANCE',
     title: 'HYROX',
-    color: '#ffd400',
+    color: 'var(--yellow)',
     stat: { value: 8, suffix: 'km', label: 'run + 8 stations' },
     line: 'Fitness racing: where the gym meets the long run.',
     body: 'Eight kilometres split by eight brutal stations. Pacing, recovery and stubbornness — the same skills behind a long sprint to production.',
@@ -38,7 +78,7 @@ export const disciplines = [
     id: 'basketball',
     tag: '03 / TEAM',
     title: 'BASKETBALL',
-    color: '#3d7bff',
+    color: 'var(--blue)',
     stat: { value: 5, suffix: 'v5', label: 'team-first, always' },
     line: 'Read the court. Make the extra pass.',
     body: 'Basketball taught me leadership and communication before any job did: call the play, trust the team, own the miss, take the next shot.',
@@ -57,101 +97,104 @@ export const hyroxStations = [
   { n: '08', name: 'Wall Balls', dist: '100 reps', dev: 'Ship it. Then ship it again.' },
 ]
 
+const nasa = facts.achievements.nasaSpaceApps
+const eciRoles = facts.experience.filter((e) => !e.milestone && e.org.startsWith('Escuela Colombiana')).length
+
 export const stats = [
-  { value: 45, prefix: 'TOP ', suffix: '', label: 'NASA Space Apps 2025 · out of 18,000+ teams worldwide' },
-  { value: 4, prefix: '', suffix: '', label: 'Teaching & research roles at Escuela Colombiana de Ingeniería' },
+  { value: nasa.rank, prefix: 'TOP ', suffix: '', label: `NASA Space Apps ${nasa.year} · out of ${nasa.teams} teams worldwide` },
+  { value: eciRoles, prefix: '', suffix: '', label: 'Teaching & research roles at Escuela Colombiana de Ingeniería' },
   { value: 85, prefix: '', suffix: '+', label: 'Languages, frameworks and tools in the stack' },
   { value: 1, prefix: '', suffix: '', label: 'Paper & poster presented at WEEF 2026, Cartagena' },
 ]
 
-export const experience = [
+/** The season, as told here. Grouped entries (the monitor terms) collapse into one card. */
+const timeline: { ids: string[]; title?: string; org?: string; badge?: string; body: string }[] = [
   {
-    when: 'Jul 2026 — now',
-    title: 'Custom Software Engineering Associate',
-    org: 'Accenture Colombia · BBVA Project',
+    ids: ['accenture'],
     body: 'QA for BPM business processes with CAP and Bonita across Community and Enterprise environments. I design and execute test cases across the full transactional flow.',
-    badge: 'CURRENT',
   },
   {
-    when: 'Oct 2026 — now',
-    title: 'Research Assistant · Software Engineering',
-    org: 'Escuela Colombiana de Ingeniería Julio Garavito',
+    ids: ['research-assistant'],
     body: 'Literature review, experiments and documented findings in software engineering, feeding evidence-based practice into Data Models (MYSD) and OOP (DOPO).',
-    badge: 'CURRENT',
   },
   {
-    when: 'Sep — Oct 2025',
-    title: 'NASA Space Apps Challenge · Global Finalist',
+    ids: ['nasa-finalist'],
     org: 'Team ECI Centauri',
     body: 'Top 45 of 18,000+ teams. React + Three.js 3D exoplanet UI, FastAPI serving a CNN trained on Kepler & TESS data, Azure CI/CD for the judges.',
-    badge: 'MILESTONE',
   },
   {
-    when: 'Feb 2025 — Sep 2026',
+    ids: ['monitor-fundamentals', 'monitor-oop', 'monitor-databases'],
     title: 'Academic Monitor · Teaching Assistant',
     org: 'Databases · OOP · Software Engineering Fundamentals',
     body: 'Three terms coaching students in relational modelling, SQL, Java, SOLID and clean architecture, and defining the tooling used in course projects.',
-    badge: '3 TERMS',
   },
   {
-    when: 'Jan 2025 — now',
-    title: 'ACOFI University Committee Member',
-    org: 'Asociación Colombiana de Facultades de Ingeniería',
-    body: "Contributing to engineering-education initiatives in Colombia's engineering faculty association.",
+    ids: ['acofi-member'],
     badge: 'ACTIVE',
+    body: "Contributing to engineering-education initiatives in Colombia's engineering faculty association.",
   },
 ]
 
-export const projects = [
+export const experience = timeline.map((t) => {
+  const entries = t.ids.map((id) => byId(facts.experience, id))
+  const [first] = entries
+  const badge =
+    t.badge ??
+    (first.milestone ? 'MILESTONE' : entries.length > 1 ? `${entries.length} TERMS` : first.current ? 'CURRENT' : 'ALUMNI')
+  return { when: span(entries), title: t.title ?? first.title, org: t.org ?? first.org, body: t.body, badge }
+})
+
+/** Projects as basketball plays. Title, tags and link (case study, else repo) come from profile.json. */
+const plays: { id: string; kicker: string; body: string; play: string }[] = [
   {
-    title: 'ECI-Centauri',
+    id: 'eci-centauri',
     kicker: 'NASA Space Apps · Global Finalist',
     body: 'AI exoplanet detection: 3D planets, interactive light curves, Claude chatbot and a CNN trained on Kepler & TESS.',
-    tags: ['React', 'Three.js', 'FastAPI', 'TensorFlow'],
-    url: 'https://github.com/JAPV-X2612/ECI-Centauri-Frontend',
     play: 'BUZZER BEATER',
   },
   {
-    title: 'Agentic Security Auditor',
+    id: 'agentic-security-auditor',
     kicker: 'Multi-agent · LangGraph + Claude',
     body: 'Scans with npm audit, Trivy, Semgrep and Gitleaks, triages by CVSS, auto-patches, re-validates and gates the deploy in CI.',
-    tags: ['Python', 'LangGraph', 'Claude', 'CI'],
-    url: 'https://github.com/AnderssonProgramming/agentic-security-auditor',
     play: 'FULL-COURT PRESS',
   },
   {
-    title: 'Macenplast Voice Picking',
+    id: 'macenplast-voice-picking',
     kicker: 'Real warehouse · PWA',
     body: 'Spoken Spanish pick instructions over Bluetooth, barcode confirmation with Poka-Yoke blocking, and offline support.',
-    tags: ['FastAPI', 'PostgreSQL', 'React', 'ElevenLabs'],
-    url: 'https://github.com/AnderssonProgramming/macenplast-voice-picking',
     play: 'PICK & ROLL',
   },
   {
-    title: 'Compass',
+    id: 'compass-agentic-harness',
     kicker: 'Agentic onboarding assistant',
     body: 'A chat for junior devs that runs on Claude or local Ollama, built under an AI harness where the agent works to a written contract.',
-    tags: ['React', 'TypeScript', 'Claude API', 'Ollama'],
-    url: 'https://github.com/AnderssonProgramming/agentic-harness',
     play: 'COURT VISION',
   },
   {
-    title: 'Secure TwitterLite',
+    id: 'twitter-microservices',
     kicker: 'Monolith → Serverless',
     body: 'An architectural evolution from a Spring Boot monolith to a serverless AWS Lambda ecosystem secured with Auth0.',
-    tags: ['Spring Boot', 'AWS Lambda', 'Auth0'],
-    url: 'https://github.com/AnderssonProgramming/secure-twitter-like-microservice-auth0',
     play: 'FAST BREAK',
   },
   {
-    title: 'Enterprise RAG',
+    id: 'rag-langchain',
     kicker: 'LangChain · Pinecone',
     body: 'A modular LangChain pipeline with HuggingFace local embeddings and Pinecone vector storage.',
-    tags: ['LangChain', 'OpenAI', 'Pinecone'],
-    url: 'https://github.com/AnderssonProgramming/rag-langchain-openai-pinecone',
     play: 'ALLEY-OOP',
   },
 ]
+
+/** 'Compass | Agentic Onboarding Assistant' → 'Compass' */
+const shortTitle = (p: ProjectFact) => p.title.split(' | ')[0]
+const repoUrl = (p: ProjectFact) => (p.links.find((l) => l.name === 'Repository') ?? p.links[0]).url
+/** The portfolio's case-study page when there is one, else the repository */
+const playUrl = (p: ProjectFact) =>
+  'caseStudy' in p && p.caseStudy ? `${PORTFOLIO_PATH}projects/${p.id}/` : repoUrl(p)
+
+export const projects = plays.map((play) => {
+  const p = byId(facts.projects, play.id)
+  return { id: p.id, caseStudy: 'caseStudy' in p && !!p.caseStudy, title: shortTitle(p), kicker: play.kicker, body: play.body, tags: p.tags.slice(0, 4), url: playUrl(p), play: play.play }
+})
 
 export const stack = [
   'TypeScript', 'React', 'Next.js', 'Three.js', 'Java', 'Spring', 'Python', 'FastAPI', 'Kotlin',

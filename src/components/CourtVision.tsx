@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { gsap } from '../lib/motion'
+import { gsap, prefersReducedMotion } from '../lib/motion'
+import { brand } from '../lib/brand'
 import photo from '../assets/court-shot.jpg'
 import result from '../court-detections.json'
 
 type Detection = (typeof result.detections)[number]
 
-const COLORS: Record<string, string> = {
-  basketball: '#ff5a1f',
-  'basketball hoop': '#ffd400',
-  person: '#3d7bff',
-}
-const colorOf = (d: Detection) => COLORS[d.class] ?? '#ffffff'
+// read on first draw: brand tokens come from CSS
+const COLORS = (): Record<string, string> => ({
+  basketball: brand.orange,
+  'basketball hoop': brand.yellow,
+  person: brand.blue,
+})
+const colorOf = (d: Detection) => COLORS()[d.class] ?? brand.paper
 
 /** Fun captions for the detections worth calling out. */
 function caption(d: Detection, i: number) {
@@ -113,7 +115,7 @@ export default function CourtVision() {
         const ly = Math.max(0, y0 - 34)
         g.fillStyle = color
         g.fillRect(x0, ly, tw, 30)
-        g.fillStyle = '#07070a'
+        g.fillStyle = brand.ink
         g.fillText(label, x0 + 10, ly + 21)
       }
       g.restore()
@@ -127,6 +129,14 @@ export default function CourtVision() {
   }, [active])
 
   useEffect(() => {
+    // Reduced motion: skip the 3.5 s scan and show every detection straight away
+    if (prefersReducedMotion()) {
+      state.current.scan = 1
+      if (scanLine.current) scanLine.current.style.opacity = '0'
+      setRevealed(order.length)
+      render()
+      return
+    }
     const ctx = gsap.context(() => {
       gsap
         .timeline({ scrollTrigger: { trigger: '.cv-frame', start: 'top 70%' } })

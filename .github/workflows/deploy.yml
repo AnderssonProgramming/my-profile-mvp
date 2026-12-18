@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild daily so content changed in the portfolio's profile.json reaches this site
+  schedule:
+    - cron: '0 6 * * *'
 
 permissions:
   contents: read

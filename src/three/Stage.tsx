@@ -2,7 +2,9 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Float, Lightformer, Sparkles } from '@react-three/drei'
 import { Suspense, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { brand } from '../lib/brand'
 import { createBasketballMaps } from './textures'
+import SplatFigure from './SplatFigure'
 import { motion, lerp, range, easeInOut, easeOut } from '../lib/motion'
 
 const HOOP = new THREE.Vector3(2.25, 1.05, 0)
@@ -113,7 +115,7 @@ function Hoop() {
         </lineSegments>
         <lineSegments position={[0, 0.42, -0.475]}>
           <edgesGeometry args={[new THREE.PlaneGeometry(1.9, 1.15)]} />
-          <lineBasicMaterial color="#ff5a1f" />
+          <lineBasicMaterial color={brand.orange} />
         </lineSegments>
       </group>
     </group>
@@ -135,7 +137,7 @@ function Dumbbell({ position, rotation }: { position: [number, number, number]; 
           </mesh>
           <mesh position={[0, side * 0.11, 0]}>
             <cylinderGeometry args={[0.26, 0.26, 0.08, 6]} />
-            <meshStandardMaterial color="#ff5a1f" metalness={0.2} roughness={0.4} />
+            <meshStandardMaterial color={brand.orange} metalness={0.2} roughness={0.4} />
           </mesh>
         </group>
       ))}
@@ -148,7 +150,7 @@ function Kettlebell(props: { position: [number, number, number] }) {
     <group {...props} rotation={[0.2, 0.5, -0.2]}>
       <mesh>
         <sphereGeometry args={[0.42, 48, 32]} />
-        <meshStandardMaterial color="#ffd400" metalness={0.35} roughness={0.35} />
+        <meshStandardMaterial color={brand.yellow} metalness={0.35} roughness={0.35} />
       </mesh>
       <mesh position={[0, 0.42, 0]}>
         <torusGeometry args={[0.24, 0.06, 16, 48, Math.PI * 1.25]} />
@@ -206,8 +208,9 @@ export default function Stage({ active }: { active: boolean }) {
       <Suspense fallback={null}>
         <ambientLight intensity={0.25} />
         <directionalLight position={[4, 6, 5]} intensity={2.2} color="#fff0de" />
-        <pointLight position={[-4, -2, 3]} intensity={40} color="#ff5a1f" />
-        <pointLight position={[4, 3, -2]} intensity={25} color="#3d7bff" />
+        <pointLight position={[-4, -2, 3]} intensity={40} color={brand.orange} />
+        <pointLight position={[4, 3, -2]} intensity={25} color={brand.blue} />
+        <SplatFigure />
         <Ball />
         <Hoop />
         <GymProps />
@@ -215,7 +218,7 @@ export default function Stage({ active }: { active: boolean }) {
         <Environment resolution={256}>
           <Lightformer form="rect" intensity={2.5} position={[0, 5, -6]} scale={[12, 4, 1]} />
           <Lightformer form="ring" color="#ff6a00" intensity={5} position={[-5, 1, -1]} scale={3} />
-          <Lightformer form="rect" color="#3d7bff" intensity={2.5} position={[6, -1, -1]} scale={[3, 8, 1]} />
+          <Lightformer form="rect" color={brand.blue} intensity={2.5} position={[6, -1, -1]} scale={[3, 8, 1]} />
           <Lightformer form="rect" color="#ffffff" intensity={1.5} position={[0, -4, 4]} scale={[10, 2, 1]} />
         </Environment>
         <Rig />

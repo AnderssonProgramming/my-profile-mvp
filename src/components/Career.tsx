@@ -63,7 +63,20 @@ function PlayCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
     ref.current!.style.setProperty('--my', `${e.clientY - r.top}px`)
   }
   return (
-    <a ref={ref} className="play" href={p.url} target="_blank" rel="noreferrer" onPointerMove={move} data-cursor="VIEW">
+    <a
+      ref={ref}
+      className="play"
+      href={p.url}
+      onPointerMove={move}
+      data-cursor="VIEW"
+      {...(p.caseStudy
+        ? {
+            // same tab: this card morphs into the case study's header (shared view-transition-name)
+            'data-vt-morph': '',
+            onClick: () => ref.current!.style.setProperty('view-transition-name', `cover-${p.id}`),
+          }
+        : { target: '_blank', rel: 'noreferrer' })}
+    >
       <div className="play-spot" />
       <svg className="play-diagram" viewBox="0 0 120 80" aria-hidden>
         <circle cx={20 + (i % 3) * 10} cy="60" r="4" />
