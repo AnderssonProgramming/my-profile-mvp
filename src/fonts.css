@@ -1,0 +1,62 @@
+/*
+ * Self-hosted brand fonts (SIL Open Font License), Latin subset as served by Google Fonts.
+ * Served from the site itself and preloaded in index.html, so they arrive before first paint
+ * and text does not reflow when they swap in.
+ *
+ * Canonical copy: AnderssonProgramming.github.io/src/styles/fonts.css (fonts in ./fonts/).
+ * my-profile-mvp/src/fonts.css must stay byte-identical.
+ */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/anton-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('./fonts/inter-tight-latin-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('./fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+}
+
+/*
+ * Metric-matched fallbacks, for the moment before the fonts arrive on a slow connection: a
+ * local font scaled to the same width and line metrics, so the swap moves text as little as
+ * possible. Ratios measured in Chrome over the sites' own text: Inter Tight is 96% of Arial /
+ * Liberation Sans / Arimo (metric twins); JetBrains Mono is 109% of Consolas and 100% of
+ * Courier New / Liberation Mono. Ascent/descent are the web fonts' (0.97/0.24 and 1.02/0.30 em)
+ * divided by size-adjust.
+ */
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo');
+  size-adjust: 96%;
+  ascent-override: 101%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Consolas');
+  size-adjust: 109%;
+  ascent-override: 93.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback Courier';
+  src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono'), local('LiberationMono'), local('Cousine');
+  size-adjust: 100%;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}

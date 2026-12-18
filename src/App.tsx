@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { motion, startSmoothScroll, lockScroll, ScrollTrigger } from './lib/motion'
 import Cursor from './components/Cursor'
 import Loader from './components/Loader'
+import WebGLBoundary from './components/WebGLBoundary'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import ShotSequence from './components/ShotSequence'
@@ -49,9 +50,11 @@ export default function App() {
       <Cursor />
       <div className="grain" aria-hidden />
       <div className={`stage-wrap ${stageActive ? '' : 'is-off'}`} aria-hidden>
-        <Suspense fallback={null}>
-          <Stage active={stageActive} />
-        </Suspense>
+        <WebGLBoundary>
+          <Suspense fallback={null}>
+            <Stage active={stageActive} />
+          </Suspense>
+        </WebGLBoundary>
       </div>
       <Nav />
       <main>

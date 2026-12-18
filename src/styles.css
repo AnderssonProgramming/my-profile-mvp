@@ -1,3 +1,4 @@
+@import './fonts.css';
 @import './brand-tokens.css';
 @import './site-transitions.css';
 
@@ -132,6 +133,10 @@ a {
 main {
   position: relative;
   z-index: 2;
+  /* Sections that slide in from the side (timeline, marquees) must not widen the page: on
+     mobile that grows the layout viewport, re-centres every fixed layer and counts as a
+     layout shift. clip, unlike hidden, creates no scroll container, so pins keep working. */
+  overflow-x: clip;
 }
 .solid {
   position: relative;

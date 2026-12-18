@@ -6,6 +6,7 @@
  *
  * Canonical copy: AnderssonProgramming.github.io/src/styles/brand-tokens.css
  * my-profile-mvp/src/brand-tokens.css must stay byte-identical; edit here, then copy.
+ * The font faces these stacks name are declared in fonts.css (same rule: byte-identical).
  *
  * Only raw values live here. Each site maps them to its own semantic names.
  * Contrast (WCAG AA) was checked for every text pairing the sites use:
@@ -62,8 +63,8 @@
 
   /* ---- Type ---- */
   --brand-font-display: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
-  --brand-font-sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
-  --brand-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --brand-font-sans: 'Inter Tight', 'Inter Tight Fallback', system-ui, -apple-system, sans-serif;
+  --brand-font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', 'JetBrains Mono Fallback Courier', ui-monospace, monospace;
 
   /* ---- Motion ---- */
   --brand-ease: cubic-bezier(0.16, 1, 0.3, 1);
