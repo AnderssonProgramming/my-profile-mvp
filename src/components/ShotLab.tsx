@@ -3,6 +3,7 @@ import type { ObjectDetector } from '@mediapipe/tasks-vision'
 import { brand } from '../lib/brand'
 import { curve, fitArc, metrics, track, type Arc, type Box, type ShotMetrics } from '../shot/arc'
 import { MODEL, WASM } from '../shot/model'
+import { useT } from '../i18n'
 
 /**
  * Shot Lab: a visitor's own clip, analysed in their browser. MediaPipe's object detector
@@ -75,6 +76,7 @@ async function getDetect(): Promise<Detect> {
 const fmt = (v: number | null | undefined, digits: number, unit: string) => (v == null || !isFinite(v) ? '—' : `${v.toFixed(digits)}${unit}`)
 
 export default function ShotLab() {
+  const t = useT()
   const video = useRef<HTMLVideoElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [src, setSrc] = useState<string | null>(null)
@@ -130,8 +132,8 @@ export default function ShotLab() {
         setStatus({
           kind: 'error',
           message: samples.length
-            ? `Found the ball in ${samples.length} of ${frames.length} frames, but not a clean flight. Try a side-on clip with the whole shot in frame.`
-            : `No basketball found in ${frames.length} frames. Try a brighter clip where the ball is clearly visible.`,
+            ? t.shotLab.noFlight(samples.length, frames.length)
+            : t.shotLab.noBall(frames.length),
         })
         return
       }
@@ -141,7 +143,7 @@ export default function ShotLab() {
       setStatus({ kind: 'done', arc, m, seen: samples.length, frames: frames.length })
     } catch (e) {
       console.error(e)
-      if (id === run.current) setStatus({ kind: 'error', message: 'The detector could not run on this device or clip.' })
+      if (id === run.current) setStatus({ kind: 'error', message: t.shotLab.failed })
     }
   }
 
@@ -209,13 +211,12 @@ export default function ShotLab() {
   return (
     <section className="section cv shotlab" id="shot-lab" aria-labelledby="shot-lab-title">
       <div className="section-head">
-        <span className="eyebrow mono">MEDIAPIPE · OBJECT DETECTION IN YOUR BROWSER</span>
+        <span className="eyebrow mono">{t.shotLab.eyebrow}</span>
         <h2 className="big" id="shot-lab-title">
-          YOUR SHOT, <span className="accent">MEASURED.</span>
+          {t.shotLab.title} <span className="accent">{t.shotLab.accent}</span>
         </h2>
         <p className="section-lead">
-          Drop in a clip of a jump shot. A detector finds the ball in every frame, a least-squares fit traces the flight, and you get the
-          release angle, speed and apex. The video never leaves your device.
+          {t.shotLab.lead}
         </p>
       </div>
 
@@ -230,8 +231,8 @@ export default function ShotLab() {
                 playsInline
                 preload="auto"
                 onLoadedMetadata={analyse}
-                onError={() => setStatus({ kind: 'error', message: "This browser can't play that file. Try an MP4 or WebM clip." })}
-                aria-label="Your clip"
+                onError={() => setStatus({ kind: 'error', message: t.shotLab.cantPlay })}
+                aria-label={t.shotLab.clip}
               />
               <canvas ref={canvas} width={size.w} height={size.h} aria-hidden />
             </>
@@ -241,7 +242,7 @@ export default function ShotLab() {
             </div>
           )}
           {status.kind === 'analysing' && (
-            <div className="shotlab-progress" role="progressbar" aria-label="Analysing" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(status.progress * 100)}>
+            <div className="shotlab-progress" role="progressbar" aria-label={t.shotLab.analysing} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(status.progress * 100)}>
               <div style={{ transform: `scaleX(${status.progress})` }} />
             </div>
           )}
@@ -249,42 +250,42 @@ export default function ShotLab() {
 
         <aside className="cv-panel">
           <label className={`btn btn-primary shotlab-pick ${busy ? 'is-busy' : ''}`}>
-            <span>{src ? 'Analyse another clip' : 'Choose a clip'}</span>
+            <span>{src ? t.shotLab.another : t.shotLab.choose}</span>
             <input type="file" accept="video/*" disabled={busy} onChange={(e) => onFile(e.target.files?.[0])} />
           </label>
 
           <p className="cv-note mono" role="status" aria-live="polite">
-            {status.kind === 'idle' && (src ? 'Reading the clip…' : 'Analysed on your device. Nothing is uploaded.')}
-            {status.kind === 'loading' && 'Loading the detector (about 4 MB, once)…'}
-            {status.kind === 'analysing' && `Tracking the ball… ${Math.round(status.progress * 100)}%`}
-            {status.kind === 'done' && `Ball found in ${status.seen} of ${status.frames} frames · fit error ${status.arc.rmse.toFixed(1)} px`}
+            {status.kind === 'idle' && (src ? t.shotLab.reading : t.shotLab.local)}
+            {status.kind === 'loading' && t.shotLab.loadingModel}
+            {status.kind === 'analysing' && t.shotLab.tracking(Math.round(status.progress * 100))}
+            {status.kind === 'done' && t.shotLab.found(status.seen, status.frames, status.arc.rmse.toFixed(1))}
             {status.kind === 'error' && status.message}
           </p>
 
           {done && (
-            <dl className="shotlab-metrics" aria-label="Shot metrics">
+            <dl className="shotlab-metrics" aria-label={t.shotLab.metrics}>
               <div>
-                <dt className="mono">RELEASE ANGLE</dt>
+                <dt className="mono">{t.shotLab.releaseAngle}</dt>
                 <dd>{fmt(done.m.releaseAngle, 0, '°')}</dd>
               </div>
               <div>
-                <dt className="mono">RELEASE SPEED</dt>
+                <dt className="mono">{t.shotLab.releaseSpeed}</dt>
                 <dd>{fmt(done.m.releaseSpeed, 1, ' m/s')}</dd>
               </div>
               <div>
-                <dt className="mono">APEX</dt>
+                <dt className="mono">{t.shotLab.apex}</dt>
                 <dd>{done.m.apex ? fmt(done.m.apexHeight, 2, ' m') : 'not in clip'}</dd>
               </div>
               <div>
-                <dt className="mono">ENTRY ANGLE</dt>
+                <dt className="mono">{t.shotLab.entryAngle}</dt>
                 <dd>{fmt(done.m.entryAngle, 0, '°')}</dd>
               </div>
               <div>
-                <dt className="mono">FLIGHT TRACKED</dt>
+                <dt className="mono">{t.shotLab.flight}</dt>
                 <dd>{fmt(done.m.flightTime, 2, ' s')}</dd>
               </div>
               <div>
-                <dt className="mono">GRAVITY CHECK</dt>
+                <dt className="mono">{t.shotLab.gravity}</dt>
                 <dd>{fmt(done.m.impliedGravity, 1, ' m/s²')}</dd>
               </div>
             </dl>

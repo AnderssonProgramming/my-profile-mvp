@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from '../lib/motion'
-import { stats, stack } from '../data'
+import { useT } from '../i18n'
 
 export default function Stats() {
+  const t = useT()
   const root = useRef<HTMLElement>(null)
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -36,37 +37,43 @@ export default function Stats() {
       })
     }, root)
     return () => ctx.revert()
-  }, [])
+  }, [t])
 
+  const words = t.stats.marquee
   return (
     <section ref={root} className="section stats">
       <div className="section-head">
-        <span className="eyebrow mono">BOX SCORE</span>
+        <span className="eyebrow mono">{t.stats.eyebrow}</span>
         <h2 className="big">
-          THE <span className="accent">NUMBERS</span>
+          {t.stats.title} <span className="accent">{t.stats.accent}</span>
         </h2>
       </div>
       <div className="stats-grid">
-        {stats.map((s) => (
+        {t.stats.items.map((s) => (
           <div key={s.label} className="stat">
             <div className="stat-value">
               {s.prefix && <span className="stat-prefix">{s.prefix}</span>}
-              <span className="stat-num" data-value={s.value}>
+              {/* the final number is in the markup for screen readers; the count-up is visual */}
+              <span className="sr-only">{`${s.prefix}${s.value}${s.suffix}`}</span>
+              <span className="stat-num" data-value={s.value} aria-hidden>
                 0
               </span>
-              <span className="accent">{s.suffix}</span>
+              <span className="accent" aria-hidden>
+                {s.suffix}
+              </span>
             </div>
             <p>{s.label}</p>
           </div>
         ))}
       </div>
-      <div className="stack" aria-label="Tech stack">
+      <div className="stack" aria-label={t.stats.marqueeLabel} role="group">
         {[0, 1].map((r) => (
-          <div key={r} className="stack-row">
+          <div key={r} className="stack-row" aria-hidden={r === 1}>
             <div className="marquee-track">
-              {[...stack, ...stack].map((t, i) => (
-                <span key={i} className={i % 3 === r ? 'hot' : ''}>
-                  {t}
+              {/* second row and the loop duplicates are decoration; the first copy is read once */}
+              {[...words, ...words].map((w, i) => (
+                <span key={i} className={i % 3 === r ? 'hot' : ''} aria-hidden={r === 1 || i >= words.length}>
+                  {w}
                 </span>
               ))}
             </div>

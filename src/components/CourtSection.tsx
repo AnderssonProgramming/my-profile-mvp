@@ -2,10 +2,12 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { CourtStats } from '../three/Court'
 import Magnetic from './Magnetic'
 import WebGLBoundary from './WebGLBoundary'
+import { useT } from '../i18n'
 
 const Court = lazy(() => import('../three/Court'))
 
 export default function CourtSection() {
+  const t = useT()
   const [on, setOn] = useState(false)
   const [moving, setMoving] = useState(false)
   const [stats, setStats] = useState<CourtStats>({ makes: 0, shots: 0, streak: 0, best: 0, last: null })
@@ -39,22 +41,21 @@ export default function CourtSection() {
   return (
     <section className="section court" id="court">
       <div className="section-head">
-        <span className="eyebrow mono">WEBXR · THREE.JS · REAL PHYSICS</span>
+        <span className="eyebrow mono">{t.court.eyebrow}</span>
         <h2 className="big">
-          THE <span className="accent">COURT</span>
+          {t.court.title} <span className="accent">{t.court.accent}</span>
         </h2>
         <p className="section-lead">
-          A full-size hoop at regulation 3.05 m. Click or tap to shoot on desktop and mobile — or put on a headset and shoot
-          with your controllers in VR, or drop the hoop into your living room with AR.
+          {t.court.lead}
         </p>
       </div>
 
       <div className={`court-frame ${on ? 'is-on' : ''}`}>
         {on ? (
           <WebGLBoundary
-            fallback={<div className="court-loading mono">The court needs WebGL, which this browser has turned off.</div>}
+            fallback={<div className="court-loading mono">{t.court.noWebgl}</div>}
           >
-            <Suspense fallback={<div className="court-loading mono">Building the arena…</div>}>
+            <Suspense fallback={<div className="court-loading mono">{t.court.building}</div>}>
               <Court onStats={onStats} moving={moving} />
             </Suspense>
           </WebGLBoundary>
@@ -67,7 +68,7 @@ export default function CourtSection() {
             </div>
             <Magnetic strength={0.5}>
               <button className="btn btn-primary btn-xl" onClick={() => setOn(true)} data-cursor="BALL">
-                <span>Tip-off 🏀</span>
+                <span>{t.court.tipoff}</span>
               </button>
             </Magnetic>
           </div>
@@ -77,7 +78,7 @@ export default function CourtSection() {
           <>
             <div className="court-hud mono">
               <div>
-                <small>MAKES</small>
+                <small>{t.court.makes}</small>
                 <strong key={pop} className="pop">
                   {stats.makes}
                 </strong>
@@ -87,14 +88,14 @@ export default function CourtSection() {
                 <strong>{pct}</strong>
               </div>
               <div>
-                <small>STREAK</small>
+                <small>{t.court.streak}</small>
                 <strong className={stats.streak >= 3 ? 'fire' : ''}>
                   {stats.streak}
                   {stats.streak >= 3 ? ' 🔥' : ''}
                 </strong>
               </div>
               <div>
-                <small>BEST</small>
+                <small>{t.court.best}</small>
                 <strong>{stats.best}</strong>
               </div>
             </div>
@@ -107,14 +108,14 @@ export default function CourtSection() {
               <button className={`chip ${moving ? 'is-active' : ''}`} onClick={() => setMoving((m) => !m)}>
                 {moving ? '● Moving hoop' : '○ Moving hoop'}
               </button>
-              <button className="chip" onClick={() => enter('vr')} disabled={!xr.vr} title={xr.vr ? '' : 'Open on a WebXR headset (Quest, Vision Pro…)'}>
+              <button className="chip" onClick={() => enter('vr')} disabled={!xr.vr} title={xr.vr ? '' : t.court.vrHint}>
                 🥽 Enter VR
               </button>
-              <button className="chip" onClick={() => enter('ar')} disabled={!xr.ar} title={xr.ar ? '' : 'Needs an AR-capable device'}>
+              <button className="chip" onClick={() => enter('ar')} disabled={!xr.ar} title={xr.ar ? '' : t.court.arHint}>
                 📱 AR mode
               </button>
             </div>
-            <p className="court-tip mono">Aim at the rim · click / tap / trigger to shoot</p>
+            <p className="court-tip mono">{t.court.tip}</p>
           </>
         )}
       </div>

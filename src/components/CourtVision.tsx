@@ -3,6 +3,8 @@ import { gsap, prefersReducedMotion } from '../lib/motion'
 import { brand } from '../lib/brand'
 import photo from '../assets/court-shot.jpg'
 import result from '../court-detections.json'
+import { useT } from '../i18n'
+import type { Copy } from '../copy'
 
 type Detection = (typeof result.detections)[number]
 
@@ -15,13 +17,13 @@ const COLORS = (): Record<string, string> => ({
 const colorOf = (d: Detection) => COLORS()[d.class] ?? brand.paper
 
 /** Fun captions for the detections worth calling out. */
-function caption(d: Detection, i: number) {
-  if (d.class === 'person' && d.width > 150) return "That's me."
-  if (d.class === 'basketball' && d.width > 60) return 'Game ball, in hand.'
-  if (d.class === 'basketball') return 'Even the ball on my jersey logo.'
-  if (d.class === 'basketball hoop') return 'The target. Always.'
+function caption(d: Detection, i: number, t: Copy['courtVision']) {
+  if (d.class === 'person' && d.width > 150) return t.me
+  if (d.class === 'basketball' && d.width > 60) return t.ball
+  if (d.class === 'basketball') return t.jersey
+  if (d.class === 'basketball hoop') return t.hoop
   const n = result.detections.slice(0, i + 1).filter((o) => o.class === 'person' && o.width <= 150).length
-  return `Spectator #${n} in the background`
+  return t.spectator(n)
 }
 
 /** Unpacks a bit-packed mask into a tinted offscreen canvas. */
@@ -49,6 +51,7 @@ function maskCanvas(d: Detection) {
 }
 
 export default function CourtVision() {
+  const t = useT()
   const root = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const scanLine = useRef<HTMLDivElement>(null)
@@ -170,19 +173,18 @@ export default function CourtVision() {
   return (
     <section ref={root} className="section cv" id="court-vision">
       <div className="section-head">
-        <span className="eyebrow mono">ROBOFLOW · INSTANCE SEGMENTATION ON MY OWN COURT</span>
+        <span className="eyebrow mono">{t.courtVision.eyebrow}</span>
         <h2 className="big">
-          SHOT, <span className="accent">DETECTED.</span>
+          {t.courtVision.title} <span className="accent">{t.courtVision.accent}</span>
         </h2>
         <p className="section-lead">
-          A photo of me on the court, run through my Roboflow segmentation workflow. Every outline below is the model&apos;s real
-          pixel mask — hover the list to isolate a detection.
+          {t.courtVision.lead}
         </p>
       </div>
 
       <div className="cv-grid">
         <div className="cv-frame" data-cursor="CV">
-          <img src={photo} alt="Andersson holding a basketball under the hoop on an outdoor court" width={W} height={H} />
+          <img src={photo} alt={t.courtVision.alt} width={W} height={H} />
           <canvas ref={canvas} width={W} height={H} />
           <div ref={scanLine} className="cv-scan" aria-hidden />
           <span className="cv-tag mono">
@@ -193,15 +195,15 @@ export default function CourtVision() {
         <aside className="cv-panel">
           <div className="cv-summary mono">
             <div>
-              <small>OBJECTS</small>
+              <small>{t.courtVision.objects}</small>
               <strong>{revealed}</strong>
             </div>
             <div>
-              <small>CLASSES</small>
+              <small>{t.courtVision.classes}</small>
               <strong>{classes}</strong>
             </div>
             <div>
-              <small>TOP CONF.</small>
+              <small>{t.courtVision.topConf}</small>
               <strong>{Math.round(best * 100)}%</strong>
             </div>
           </div>
@@ -219,7 +221,7 @@ export default function CourtVision() {
                 <i />
                 <div className="cv-item-text">
                   <span className="cv-class mono">{d.class}</span>
-                  <span className="cv-caption">{caption(d, i)}</span>
+                  <span className="cv-caption">{caption(d, i, t.courtVision)}</span>
                 </div>
                 <span className="cv-conf mono">{Math.round(d.confidence * 100)}%</span>
                 <div className="cv-bar">
@@ -229,7 +231,7 @@ export default function CourtVision() {
             ))}
           </ul>
           <p className="cv-note mono">
-            Analysed at build time by <code>scripts/analyze-court.mjs</code> — the API key never ships to the browser.
+            {t.courtVision.buildTime} <code>scripts/analyze-court.mjs</code>: {t.courtVision.keySafe}
           </p>
         </aside>
       </div>

@@ -2,9 +2,11 @@ import { useRef, type PointerEvent } from 'react'
 import { gsap, isTouch } from '../lib/motion'
 import { profile } from '../data'
 import photo from '../assets/profile.jpg'
+import { useT } from '../i18n'
 
 /** Trading-card portrait with a holographic sheen that follows the pointer. */
 export default function PlayerCard() {
+  const t = useT()
   const ref = useRef<HTMLDivElement>(null)
 
   const move = (e: PointerEvent<HTMLDivElement>) => {
@@ -26,25 +28,25 @@ export default function PlayerCard() {
         <div className="pcard-holo" aria-hidden />
         <div className="pcard-top mono">
           <span className="pcard-num">#01</span>
-          <span>2026 · ROOKIE</span>
+          <span>{t.card.rookie}</span>
         </div>
         <div className="pcard-band">
           <strong>
             ANDERSSON <span className="accent">S.</span>
           </strong>
-          <span className="mono">SWE · HYBRID ATHLETE</span>
+          <span className="mono">{t.card.band}</span>
         </div>
         <dl className="pcard-stats mono">
           <div>
-            <dt>NASA</dt>
-            <dd>TOP 45</dd>
+            <dt>{t.card.game}</dt>
+            <dd>{t.card.hoops}</dd>
           </div>
           <div>
-            <dt>RACE</dt>
+            <dt>{t.card.race}</dt>
             <dd>HYROX</dd>
           </div>
           <div>
-            <dt>HOME</dt>
+            <dt>{t.card.home}</dt>
             <dd>BOG</dd>
           </div>
         </dl>

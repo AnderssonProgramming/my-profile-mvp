@@ -422,6 +422,28 @@ html:not(.has-cursor) .cursor-dot {
   gap: 6px;
   margin-left: auto;
 }
+/* EN | ES: the choice is shared with the portfolio (localStorage 'lang') */
+.nav-lang {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+}
+.nav-lang button {
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.08em;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color 0.2s, background-color 0.2s;
+}
+.nav-lang button:hover {
+  color: var(--text);
+}
+.nav-lang button.is-on {
+  background: var(--orange);
+  color: var(--bg);
+}
 .nav-link {
   padding: 8px 14px;
   font-size: 14px;
@@ -498,6 +520,8 @@ html:not(.has-cursor) .cursor-dot {
 }
 .big {
   font: 400 clamp(56px, 11vw, 190px) / 0.88 var(--display);
+  /* room for capital accents (ÍÁÉ) under the tight leading */
+  padding-top: 0.12em;
   letter-spacing: -0.005em;
   text-transform: uppercase;
 }
@@ -1731,8 +1755,11 @@ html:not(.has-cursor) .cursor-dot {
     opacity: 1;
     pointer-events: auto;
   }
-  .nav .magnetic {
+  .nav-lang {
     margin-left: auto;
+  }
+  .nav .magnetic {
+    margin-left: 0;
   }
   .nav-burger {
     display: block;

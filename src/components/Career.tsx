@@ -1,8 +1,16 @@
 import { useEffect, useRef, type PointerEvent } from 'react'
 import { gsap } from '../lib/motion'
-import { experience, projects } from '../data'
+import { useT } from '../i18n'
+import type { Copy } from '../copy'
+
+/*
+ * The off-the-clock season and the training playbook. Same layout as before (a scrubbed
+ * timeline and basketball-play cards), now about the hobbies: the professional timeline and
+ * projects live on the portfolio only.
+ */
 
 export function Timeline() {
+  const t = useT()
   const root = useRef<HTMLElement>(null)
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -22,27 +30,27 @@ export function Timeline() {
       })
     }, root)
     return () => ctx.revert()
-  }, [])
+  }, [t])
 
   return (
-    <section ref={root} className="section career" id="career">
+    <section ref={root} className="section career" id="offclock">
       <div className="section-head">
-        <span className="eyebrow mono">TRAINING LOG</span>
+        <span className="eyebrow mono">{t.offclock.eyebrow}</span>
         <h2 className="big">
-          THE <span className="outline">SEASON</span>
+          {t.offclock.title} <span className="outline">{t.offclock.outline}</span>
         </h2>
       </div>
       <div className="tl">
         <div className="tl-line">
           <div className="tl-line-fill" />
         </div>
-        {experience.map((e, i) => (
+        {t.offclock.items.map((e, i) => (
           <article key={e.title} className={`tl-item ${i % 2 ? 'right' : 'left'}`}>
             <div className="tl-dot" />
             <div className="tl-card">
               <div className="tl-meta mono">
                 <span>{e.when}</span>
-                <span className={`tl-badge ${e.badge === 'MILESTONE' ? 'gold' : ''}`}>{e.badge}</span>
+                <span className="tl-badge">{e.badge}</span>
               </div>
               <h3>{e.title}</h3>
               <p className="tl-org">{e.org}</p>
@@ -55,28 +63,15 @@ export function Timeline() {
   )
 }
 
-function PlayCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
-  const ref = useRef<HTMLAnchorElement>(null)
-  const move = (e: PointerEvent<HTMLAnchorElement>) => {
+function PlayCard({ p, i }: { p: Copy['playbook']['items'][number]; i: number }) {
+  const ref = useRef<HTMLElement>(null)
+  const move = (e: PointerEvent<HTMLElement>) => {
     const r = ref.current!.getBoundingClientRect()
     ref.current!.style.setProperty('--mx', `${e.clientX - r.left}px`)
     ref.current!.style.setProperty('--my', `${e.clientY - r.top}px`)
   }
   return (
-    <a
-      ref={ref}
-      className="play"
-      href={p.url}
-      onPointerMove={move}
-      data-cursor="VIEW"
-      {...(p.caseStudy
-        ? {
-            // same tab: this card morphs into the case study's header (shared view-transition-name)
-            'data-vt-morph': '',
-            onClick: () => ref.current!.style.setProperty('view-transition-name', `cover-${p.id}`),
-          }
-        : { target: '_blank', rel: 'noreferrer' })}
-    >
+    <article ref={ref} className="play" onPointerMove={move} data-cursor={p.kicker.toUpperCase()}>
       <div className="play-spot" />
       <svg className="play-diagram" viewBox="0 0 120 80" aria-hidden>
         <circle cx={20 + (i % 3) * 10} cy="60" r="4" />
@@ -85,21 +80,23 @@ function PlayCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
         <path d={`M${20 + (i % 3) * 10} 60 Q 40 ${10 + i * 5} 60 ${20 + (i % 2) * 10} T 100 55`} />
         <path className="x" d="M85 20l8 8m0-8l-8 8" />
       </svg>
-      <span className="play-name mono">PLAY {String(i + 1).padStart(2, '0')} · {p.play}</span>
+      <span className="play-name mono">
+        PLAY {String(i + 1).padStart(2, '0')} · {p.play}
+      </span>
       <h3>{p.title}</h3>
       <span className="play-kicker">{p.kicker}</span>
       <p>{p.body}</p>
       <ul>
-        {p.tags.map((t) => (
-          <li key={t}>{t}</li>
+        {p.tags.map((tag) => (
+          <li key={tag}>{tag}</li>
         ))}
       </ul>
-      <span className="play-arrow">↗</span>
-    </a>
+    </article>
   )
 }
 
 export function Projects() {
+  const t = useT()
   const root = useRef<HTMLElement>(null)
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -114,17 +111,17 @@ export function Projects() {
       })
     }, root)
     return () => ctx.revert()
-  }, [])
+  }, [t])
   return (
-    <section ref={root} className="section projects" id="projects">
+    <section ref={root} className="section projects" id="playbook">
       <div className="section-head">
-        <span className="eyebrow mono">THE PLAYBOOK</span>
+        <span className="eyebrow mono">{t.playbook.eyebrow}</span>
         <h2 className="big">
-          SELECTED <span className="accent">PLAYS</span>
+          {t.playbook.title} <span className="accent">{t.playbook.accent}</span>
         </h2>
       </div>
       <div className="plays">
-        {projects.map((p, i) => (
+        {t.playbook.items.map((p, i) => (
           <PlayCard key={p.title} p={p} i={i} />
         ))}
       </div>

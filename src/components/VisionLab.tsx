@@ -3,6 +3,7 @@ import type { PoseLandmarker, NormalizedLandmark } from '@mediapipe/tasks-vision
 import { gsap } from '../lib/motion'
 import { brand } from '../lib/brand'
 import Magnetic from './Magnetic'
+import { useT } from '../i18n'
 
 type Mode = 'squat' | 'curl' | 'press'
 type Status = 'idle' | 'loading' | 'live' | 'error'
@@ -33,6 +34,7 @@ const ROBOFLOW_MODEL = import.meta.env.VITE_ROBOFLOW_MODEL as string | undefined
 type Box = { class?: string; confidence?: number; bbox?: { x: number; y: number; width: number; height: number } }
 
 export default function VisionLab() {
+  const t = useT()
   const root = useRef<HTMLElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -115,7 +117,7 @@ export default function VisionLab() {
       loop()
     } catch (e) {
       console.error(e)
-      setError(e instanceof Error ? e.message : 'Could not start the camera')
+      setError(e instanceof Error ? e.message : t.lab.cameraError)
       setStatus('error')
     }
   }
@@ -230,13 +232,12 @@ export default function VisionLab() {
   return (
     <section ref={root} className="section lab" id="lab">
       <div className="section-head">
-        <span className="eyebrow mono">COMPUTER VISION · RUNS 100% IN YOUR BROWSER</span>
+        <span className="eyebrow mono">{t.lab.eyebrow}</span>
         <h2 className="big">
-          AI <span className="accent">COACH</span>
+          {t.lab.title} <span className="accent">{t.lab.accent}</span>
         </h2>
         <p className="section-lead">
-          Turn on your camera and do a few reps. A pose-estimation model tracks 33 body landmarks in real time, measures your
-          joint angles and counts every clean rep. Nothing leaves your device.
+          {t.lab.lead}
         </p>
       </div>
 
@@ -248,13 +249,13 @@ export default function VisionLab() {
             <div className="lab-overlay">
               <div className="lab-scan" />
               {status === 'loading' ? (
-                <p className="mono">Loading pose model…</p>
+                <p className="mono">{t.lab.loading}</p>
               ) : (
                 <>
-                  <p className="mono">{status === 'error' ? `⚠ ${error}` : 'CAMERA OFF'}</p>
+                  <p className="mono">{status === 'error' ? `⚠ ${error}` : t.lab.cameraOff}</p>
                   <Magnetic>
                     <button className="btn btn-primary" onClick={start}>
-                      <span>Start the camera</span>
+                      <span>{t.lab.start}</span>
                     </button>
                   </Magnetic>
                 </>
@@ -273,36 +274,36 @@ export default function VisionLab() {
           <div className="lab-modes" role="tablist">
             {(Object.keys(MODES) as Mode[]).map((m) => (
               <button key={m} role="tab" aria-selected={mode === m} className={mode === m ? 'is-active' : ''} onClick={() => setMode(m)}>
-                {MODES[m].label}
+                {t.lab.exercises[m].label}
               </button>
             ))}
           </div>
           <div className="lab-reps">
-            <small className="mono">REPS</small>
+            <small className="mono">{t.lab.reps}</small>
             <strong>{reps}</strong>
           </div>
           <div className="lab-gauge">
             <div className="lab-gauge-head mono">
-              <span>JOINT ANGLE</span>
+              <span>{t.lab.angle}</span>
               <span ref={angleLabel}>0°</span>
             </div>
             <div className="lab-gauge-bar">
               <div ref={angleBar} style={{ transform: 'scaleX(0)' }} />
             </div>
           </div>
-          <p className="lab-cue">{cfg.cue}</p>
+          <p className="lab-cue">{t.lab.exercises[mode].cue}</p>
           <ul className="lab-tech mono">
             <li>
               <b>MediaPipe</b> Pose Landmarker · WASM + GPU
             </li>
             <li>
               <b>Roboflow</b> inference.js ·{' '}
-              {rfOn ? <span className="accent">detecting objects</span> : ROBOFLOW_KEY ? 'starts with the camera' : 'add a key in .env to enable'}
+              {rfOn ? <span className="accent">{t.lab.detecting}</span> : ROBOFLOW_KEY ? t.lab.startsWithCamera : t.lab.needsKey}
             </li>
           </ul>
           {status === 'live' && (
             <button className="btn btn-ghost btn-small" onClick={stop}>
-              <span>Stop camera</span>
+              <span>{t.lab.stop}</span>
             </button>
           )}
         </aside>
