@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { gsap, motion } from '../lib/motion'
-import { profile } from '../data'
+import { useT } from '../i18n'
 
 /**
  * Apple-style pinned sequence: 400vh of scroll drives the 3D ball through a full jump shot
  * while the copy and a 2K-style shot meter react to the same progress.
  */
 export default function ShotSequence({ ready, onProgress }: { ready: boolean; onProgress: (p: number) => void }) {
+  const t = useT()
   const root = useRef<HTMLElement>(null)
   const arc = useRef<HTMLElement>(null)
   const release = useRef<HTMLElement>(null)
@@ -40,7 +41,7 @@ export default function ShotSequence({ ready, onProgress }: { ready: boolean; on
         { opacity: 0, y: -60, duration: 0.05 },
         0.13,
       )
-      profile.values.forEach((_, i) => {
+      t.shot.values.forEach((_, i) => {
         const at = 0.18 + i * 0.17
         tl.fromTo(
           `.shot-word-${i}`,
@@ -57,16 +58,16 @@ export default function ShotSequence({ ready, onProgress }: { ready: boolean; on
         .to({}, { duration: 0.07 }, 0.93)
     }, root)
     return () => ctx.revert()
-  }, [ready, onProgress])
+  }, [ready, onProgress, t])
 
   return (
     <section ref={root} className="shot" id="shot">
       <div className="shot-sticky">
         <div className="shot-flash" />
         <p className="shot-line shot-line-0 mono">
-          <span className="accent">●</span> Every rep. Every commit. Every shot.
+          <span className="accent">●</span> {t.shot.line}
         </p>
-        {profile.values.map((v, i) => (
+        {t.shot.values.map((v, i) => (
           <h2 key={v} className={`shot-word shot-word-${i}`}>
             {v}
           </h2>
@@ -75,8 +76,8 @@ export default function ShotSequence({ ready, onProgress }: { ready: boolean; on
           SWISH<span className="accent">.</span>
         </h2>
         <div className="shot-outro">
-          <h3>Nothing but net.</h3>
-          <p>Same routine on the court, in the gym and in the codebase: prepare, repeat, release with confidence.</p>
+          <h3>{t.shot.title}</h3>
+          <p>{t.shot.body}</p>
         </div>
 
         <aside className="shot-meter mono" aria-hidden>
@@ -86,20 +87,20 @@ export default function ShotSequence({ ready, onProgress }: { ready: boolean; on
           </div>
           <dl>
             <div>
-              <dt>ARC</dt>
+              <dt>{t.shot.arc}</dt>
               <dd ref={arc}>0°</dd>
             </div>
             <div>
-              <dt>RELEASE</dt>
+              <dt>{t.shot.release}</dt>
               <dd ref={release}>0.00s</dd>
             </div>
             <div>
-              <dt>MAKE %</dt>
+              <dt>{t.shot.make}</dt>
               <dd ref={prob}>0.0%</dd>
             </div>
           </dl>
         </aside>
-        <div className="shot-hint mono">SCROLL TO SHOOT ↓</div>
+        <div className="shot-hint mono">{t.shot.hint}</div>
       </div>
     </section>
   )

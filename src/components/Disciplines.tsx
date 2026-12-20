@@ -1,8 +1,9 @@
 import { useEffect, useRef, type PointerEvent } from 'react'
 import { gsap, isTouch } from '../lib/motion'
-import { disciplines } from '../data'
+import type { Copy } from '../copy'
+import { useT } from '../i18n'
 
-function TiltCard({ d, index }: { d: (typeof disciplines)[number]; index: number }) {
+function TiltCard({ d, index }: { d: Copy['disciplines']['items'][number]; index: number }) {
   const ref = useRef<HTMLElement>(null)
   const move = (e: PointerEvent<HTMLElement>) => {
     const el = ref.current
@@ -81,6 +82,7 @@ const BallArt = () => (
 )
 
 export default function Disciplines() {
+  const t = useT()
   const root = useRef<HTMLElement>(null)
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -113,22 +115,22 @@ export default function Disciplines() {
       })
     }, root)
     return () => ctx.revert()
-  }, [])
+  }, [t])
 
   return (
     <section ref={root} className="section disc" id="disciplines">
       <div className="section-head">
-        <span className="eyebrow mono">THE TRIATHLON OF ME</span>
-        <h2 className="disc-title big">
-          {'THREE GAMES.'.split('').map((c, i) => (
-            <span key={i} className="char-mask">
+        <span className="eyebrow mono">{t.disciplines.eyebrow}</span>
+        <h2 className="disc-title big" aria-label={`${t.disciplines.title} ${t.disciplines.outline}`}>
+          {t.disciplines.title.split('').map((c, i) => (
+            <span key={i} className="char-mask" aria-hidden>
               <span className="char">{c === ' ' ? ' ' : c}</span>
             </span>
           ))}
           <br />
           <span className="outline">
-            {'ONE MINDSET.'.split('').map((c, i) => (
-              <span key={i} className="char-mask">
+            {t.disciplines.outline.split('').map((c, i) => (
+              <span key={i} className="char-mask" aria-hidden>
                 <span className="char">{c === ' ' ? ' ' : c}</span>
               </span>
             ))}
@@ -136,7 +138,7 @@ export default function Disciplines() {
         </h2>
       </div>
       <div className="disc-grid">
-        {disciplines.map((d, i) => (
+        {t.disciplines.items.map((d, i) => (
           <TiltCard key={d.id} d={d} index={i} />
         ))}
       </div>

@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from '../lib/motion'
-import { hyroxStations } from '../data'
+import { useT } from '../i18n'
 
 /** Pinned horizontal "race": 8 × 1 km runs, each followed by a station. */
 export default function Hyrox() {
+  const t = useT()
   const root = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const km = useRef<HTMLSpanElement>(null)
@@ -49,38 +50,35 @@ export default function Hyrox() {
     <section ref={root} className="hyrox" id="hyrox">
       <div className="hyrox-hud mono">
         <div>
-          <small>DISTANCE</small>
+          <small>{t.hyrox.distance}</small>
           <span ref={km}>0.00</span>
           <em>/ 8 KM</em>
         </div>
         <div>
-          <small>RACE TIME</small>
+          <small>{t.hyrox.time}</small>
           <span ref={time}>0:00:00</span>
         </div>
         <div className="hyrox-progress">
           <div className="hyrox-progress-fill" />
           <div className="hyrox-runner" />
-          {hyroxStations.map((s, i) => (
+          {t.hyrox.stations.map((s, i) => (
             <i key={s.n} style={{ left: `${((i + 0.6) / 8) * 100}%` }} />
           ))}
         </div>
       </div>
       <div ref={track} className="hyrox-track">
         <div className="hyrox-intro">
-          <span className="eyebrow mono">FITNESS RACING · THE FORMAT</span>
+          <span className="eyebrow mono">{t.hyrox.eyebrow}</span>
           <h2 className="big">
             HY<span className="yellow">ROX</span>
           </h2>
-          <p>
-            8 × 1 km runs. 8 functional stations. One clock that never stops. It&apos;s the most honest test I know — and the
-            best metaphor for shipping software.
-          </p>
-          <span className="mono hyrox-swipe">KEEP SCROLLING TO RACE →</span>
+          <p>{t.hyrox.intro}</p>
+          <span className="mono hyrox-swipe">{t.hyrox.swipe}</span>
         </div>
-        {hyroxStations.map((s) => (
+        {t.hyrox.stations.map((s) => (
           <div key={s.n} className="hyrox-leg">
             <div className="run-segment mono" aria-hidden>
-              <span>RUN 1 KM</span>
+              <span>{t.hyrox.run}</span>
               <div className="run-dashes" />
             </div>
             <article className="station" data-cursor={s.name.toUpperCase()}>
@@ -88,16 +86,16 @@ export default function Hyrox() {
               <div className="station-body">
                 <span className="mono station-dist">{s.dist}</span>
                 <h3>{s.name}</h3>
-                <p>{s.dev}</p>
+                <p>{s.note}</p>
               </div>
-              <div className="station-check mono">✓ DONE</div>
+              <div className="station-check mono">{t.hyrox.done}</div>
             </article>
           </div>
         ))}
         <div className="hyrox-finish">
-          <span className="eyebrow mono">FINISH LINE</span>
+          <span className="eyebrow mono">{t.hyrox.finishEyebrow}</span>
           <h2 className="big">ROXZONE</h2>
-          <p>Race done. Recover. Then push the next PR — in the gym and on GitHub.</p>
+          <p>{t.hyrox.finish}</p>
         </div>
       </div>
     </section>

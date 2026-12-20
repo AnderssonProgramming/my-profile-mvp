@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#07070a" />
-    <meta name="description" content="Andersson David Sánchez Méndez — software engineer who trains like an athlete. Gym, HYROX, basketball and code." />
-    <title>Andersson — Train. Code. Win.</title>
+    <meta name="description" content="The off-the-clock side of Andersson Sánchez: gym, HYROX, basketball, long-distance running, motorcycles and dance, with live pose estimation and a playable WebXR court." />
+    <title>Andersson, off the clock: gym, HYROX, basketball</title>
 
     <!-- Social previews -->
-    <meta property="og:title" content="Andersson — Train. Code. Win." />
-    <meta property="og:description" content="Software engineer who trains like an athlete: gym, HYROX, basketball and code. Live pose estimation and a playable WebXR court." />
+    <meta property="og:title" content="Andersson, off the clock: gym, HYROX, basketball" />
+    <meta property="og:description" content="Gym, HYROX, basketball, running, motorcycles and dance. Live pose estimation, shot tracking and a playable WebXR court." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://anderssonprogramming.github.io/my-profile-mvp/" />
     <meta property="og:image" content="https://anderssonprogramming.github.io/og-image.jpg" />
@@ -22,6 +22,14 @@
     <link rel="preload" href="/src/fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // same rules as src/i18n.tsx, and the same saved choice as the portfolio (one origin)
+      try {
+        var l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang')
+        if (l !== 'en' && l !== 'es') l = (navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'
+        document.documentElement.lang = l
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

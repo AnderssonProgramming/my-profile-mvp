@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, motion, scrollToTarget } from '../lib/motion'
-import { profile, offCourt, roles } from '../data'
+import { profile } from '../data'
 import Magnetic from './Magnetic'
 import PlayerCard from './PlayerCard'
+import { useT } from '../i18n'
 
 function Split({ text, className }: { text: string; className?: string }) {
   return (
@@ -19,13 +20,14 @@ function Split({ text, className }: { text: string; className?: string }) {
 }
 
 export default function Hero({ ready }: { ready: boolean }) {
+  const t = useT()
   const root = useRef<HTMLElement>(null)
   const [role, setRole] = useState(0)
 
   useEffect(() => {
-    const id = setInterval(() => setRole((r) => (r + 1) % roles.length), 2400)
+    const id = setInterval(() => setRole((r) => (r + 1) % t.hero.roles.length), 2400)
     return () => clearInterval(id)
-  }, [])
+  }, [t])
 
   useEffect(() => {
     if (!ready) return
@@ -71,9 +73,9 @@ export default function Hero({ ready }: { ready: boolean }) {
     <section ref={root} className="hero" id="top">
       <div className="hero-kicker">
         <span className="pill pill-live">
-          <i /> Open to opportunities
+          <i /> {t.hero.pill}
         </span>
-        <span className="mono">{profile.location} · 4.71°N 74.07°W</span>
+        <span className="mono">{profile.location} · {t.hero.coords}</span>
       </div>
 
       <PlayerCard />
@@ -85,40 +87,42 @@ export default function Hero({ ready }: { ready: boolean }) {
 
       <div className="hero-bottom">
         <p className="hero-sub">
-          I build software the way I train: <span className="accent">discipline, dedication, teamwork.</span>
+          {t.hero.tagline} <span className="accent">{t.hero.values}</span>
           <br />
-          <span className="hero-role" key={role}>
-            {roles[role]}
+          <span className="sr-only">
+            {t.hero.rolesLabel}: {t.hero.roles.join(', ')}
+          </span>
+          <span className="hero-role" key={role} aria-hidden>
+            {t.hero.roles[role % t.hero.roles.length]}
           </span>
         </p>
         <div className="hero-ctas">
           <Magnetic>
             <button className="btn btn-primary" onClick={() => scrollToTarget('#shot')} data-cursor="PLAY">
-              <span>Watch the shot ↓</span>
+              <span>{t.hero.shot}</span>
             </button>
           </Magnetic>
           <Magnetic>
             <button className="btn btn-ghost" onClick={() => scrollToTarget('#court')} data-cursor="VR">
-              <span>Enter the VR court</span>
+              <span>{t.hero.court}</span>
             </button>
           </Magnetic>
         </div>
         <div className="hero-meta mono">
-          <span>GYM</span>
-          <span>/</span>
-          <span>HYROX</span>
-          <span>/</span>
-          <span>BASKETBALL</span>
-          <span>/</span>
-          <span>CODE</span>
+          {t.hero.meta.map((m, i) => (
+            <span key={m}>
+              {i > 0 && <span aria-hidden>/ </span>}
+              {m}
+            </span>
+          ))}
         </div>
       </div>
 
       <div className="hero-ticker" aria-hidden>
         <div className="marquee-track">
-          {[...offCourt, ...offCourt, ...offCourt].map((t, i) => (
+          {[...t.hero.ticker, ...t.hero.ticker, ...t.hero.ticker].map((item, i) => (
             <span key={i}>
-              {t} <b>✦</b>
+              {item} <b>✦</b>
             </span>
           ))}
         </div>
