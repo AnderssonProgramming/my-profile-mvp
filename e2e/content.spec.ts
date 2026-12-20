@@ -92,3 +92,26 @@ for (const lang of ['en', 'es']) {
     }
   })
 }
+
+test('court footage: muted, decorative, loads only when the section is near', async ({ page }) => {
+  // the suite defaults to reduced motion, where the clip never loads
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('./')
+  const video = page.locator('#court .court-loop video')
+  await expect(video).not.toHaveAttribute('src', /.+/)
+  await expect(page.locator('#court .court-loop')).toHaveAttribute('aria-hidden', 'true')
+  await video.scrollIntoViewIfNeeded()
+  await expect(video).toHaveAttribute('src', /court-loop.*\.mp4$/)
+  expect(await video.evaluate((v: HTMLVideoElement) => v.muted && v.loop)).toBe(true)
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused), { timeout: 15_000 }).toBe(true)
+})
+
+test('court footage: reduced motion keeps the still frame', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./')
+  await page.locator('#court').scrollIntoViewIfNeeded()
+  const video = page.locator('#court .court-loop video')
+  await expect(video).toHaveAttribute('poster', /court-loop.*\.jpg$/)
+  await page.waitForTimeout(1000)
+  await expect(video).not.toHaveAttribute('src', /.+/)
+})

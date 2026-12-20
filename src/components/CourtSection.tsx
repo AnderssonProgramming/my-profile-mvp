@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { CourtStats } from '../three/Court'
+import CourtLoop from './CourtLoop'
 import Magnetic from './Magnetic'
 import WebGLBoundary from './WebGLBoundary'
 import { useT } from '../i18n'
@@ -40,6 +41,7 @@ export default function CourtSection() {
 
   return (
     <section className="section court" id="court">
+      <CourtLoop paused={on} />
       <div className="section-head">
         <span className="eyebrow mono">{t.court.eyebrow}</span>
         <h2 className="big">
