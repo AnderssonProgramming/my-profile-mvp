@@ -10,6 +10,7 @@ export default function Stats() {
       root.current!.querySelectorAll<HTMLElement>('.stat').forEach((card) => {
         const num = card.querySelector<HTMLElement>('.stat-num')!
         const end = Number(num.dataset.value)
+        const decimals = (num.dataset.value ?? '').split('.')[1]?.length ?? 0
         const o = { v: 0 }
         gsap.from(card, {
           y: 80,
@@ -23,7 +24,7 @@ export default function Stats() {
           duration: 2,
           ease: 'power4.out',
           scrollTrigger: { trigger: card, start: 'top 88%' },
-          onUpdate: () => (num.textContent = String(Math.round(o.v))),
+          onUpdate: () => (num.textContent = o.v.toFixed(decimals)),
         })
       })
       // marquee speeds up / reverses with scroll direction
